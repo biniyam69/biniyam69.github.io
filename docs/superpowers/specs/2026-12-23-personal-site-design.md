@@ -1,5 +1,7 @@
 # Personal site — design (short)
 
+> **Superseded** by `2026-12-23-personal-universe-design.md`.
+
 ## Intent
 A one-page personal site for Biniyam that shows off what he can do. It must be
 eye-catching with *lots* of 2D animation, while staying very light (low memory,
