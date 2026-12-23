@@ -1,0 +1,28 @@
+.soon {
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  padding: 6vh 24px 140px; max-width: 640px; margin: 0 auto;
+}
+.soon h1 { font: 900 clamp(40px, 10vw, 88px)/1 var(--display); letter-spacing: -.03em; text-transform: lowercase; margin: 28px 0 14px; }
+.soon-tag {
+  font: 800 12px/1 var(--mono); text-transform: uppercase; letter-spacing: .1em; margin: 0 0 18px;
+  padding: 8px 12px; border-radius: 999px; background: var(--world-accent); color: #0B0B0F;
+}
+.soon-note { color: var(--ink-2); margin: 0 0 28px; max-width: 46ch; }
+
+/* nine bricks that drop in one by one, sit for a bit, then tumble and start over */
+.soon-stack { display: flex; flex-wrap: wrap-reverse; width: 216px; height: 120px; gap: 4px; align-content: flex-start; }
+.soon-stack i {
+  display: block; width: 68px; height: 34px; border-radius: 6px;
+  background: var(--world-accent); border: 2px solid var(--ink);
+  animation: soon-build 5.4s var(--ease-pop) infinite;
+  animation-delay: calc(var(--i) * .22s);
+}
+.soon-stack i:nth-child(even) { background: transparent; }
+.soon-stack i:nth-child(n+4):nth-child(-n+6) { position: relative; left: 12px; }
+
+@keyframes soon-build {
+  0% { transform: translateY(-160px) rotate(-14deg); opacity: 0; }
+  12%, 80% { transform: none; opacity: 1; }
+  92% { transform: translate(calc((var(--i) - 4) * 14px), 40px) rotate(calc((var(--i) - 4) * 9deg)); opacity: 0; }
+  100% { transform: translateY(-160px); opacity: 0; }
+}

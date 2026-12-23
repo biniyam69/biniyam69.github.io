@@ -1,176 +1,112 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-tone="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>biniyam — i build stuff that goes hard</title>
-  <meta name="description" content="biniyam's corner of the internet. projects, skills, and a mini arcade game.">
-  <meta name="theme-color" content="#0B0B0F">
+  <title>biniyam — a personal universe</title>
+  <meta name="description" content="my corner of the internet, built as a handful of little worlds. things i'm building, music on repeat, a few games. wander around.">
+  <meta name="theme-color" content="#07070a">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="biniyam">
+  <meta property="og:url" content="https://biniyam69.github.io/">
+  <meta property="og:title" content="biniyam — a personal universe">
+  <meta property="og:description" content="my corner of the internet, built as a handful of little worlds. things i'm building, music on repeat, a few games. wander around.">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="biniyam — a personal universe">
+  <meta name="twitter:description" content="my corner of the internet, built as a handful of little worlds. things i'm building, music on repeat, a few games. wander around.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%230B0B0F'/%3E%3Ctext x='50' y='70' font-size='62' font-family='Arial Black,Arial' font-weight='900' text-anchor='middle' fill='%23D4FF3A'%3Eb%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="css/style.css">
-  <script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.__siteReady)document.documentElement.classList.remove('js')},3000)</script>
-  <script type="module" src="js/main.js"></script>
+  <link rel="stylesheet" href="css/base.css">
+  <script type="module" src="js/app.js"></script>
 </head>
 <body>
-  <canvas id="bg" aria-hidden="true"></canvas>
+  <a class="skip" href="#world">skip to content</a>
 
-  <nav class="nav">
-    <a href="#top" class="logo">b<span>.</span></a>
-    <div class="nav-links">
-      <a href="#work">work</a>
-      <a href="#arcade">arcade</a>
-      <a href="#lore">lore</a>
-      <a href="#hmu">hmu</a>
+  <header class="topbar">
+    <a class="logo" href="#/" aria-label="biniyam, back to the entrance">b<span>.</span></a>
+    <span class="where" id="where" aria-hidden="true"></span>
+    <div class="topbar-actions">
+      <button class="tbtn" id="btn-map" type="button" aria-haspopup="dialog" aria-keyshortcuts="M" title="universe map (M)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="6" r="2"/><circle cx="19" cy="9" r="2"/><circle cx="11" cy="19" r="2"/><path d="M6.8 6.4l10.4 2.2M6 8l4 9.5M18 11l-5.6 6.6"/></svg>
+        <span class="lbl">map</span><kbd>M</kbd>
+      </button>
+      <button class="tbtn" id="btn-search" type="button" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K Meta+K" title="search (/ or Ctrl+K)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M16 16l5 5"/></svg>
+        <span class="lbl">search</span><kbd id="kbd-search">/</kbd>
+      </button>
+      <button class="tbtn" id="btn-sound" type="button" aria-pressed="false" title="sound on/off">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="waves" d="M16.5 9a4 4 0 010 6M19 6.5a8 8 0 010 11"/><path class="mute" d="M16 9.5l5 5M21 9.5l-5 5"/></svg>
+        <span class="lbl">sound</span>
+      </button>
     </div>
-  </nav>
+  </header>
 
-  <main id="top">
-    <!-- ============ HERO ============ -->
-    <section class="hero">
-      <p class="eyebrow"><span class="dot"></span> currently: building something cool</p>
-      <!-- EDIT: your name -->
-      <h1 class="hero-name" data-split>biniyam</h1>
-      <p class="hero-tag">
-        <span class="tag-pre">&gt;</span>
-        <!-- EDIT: taglines live in js/main.js (TAGLINES) -->
-        <span id="tagline">i build stuff that goes hard</span><span class="caret">_</span>
-      </p>
-      <div class="hero-cta">
-        <a href="#work" class="btn btn-lime">see the work</a>
-        <a href="#arcade" class="btn btn-ghost">play the game 🎮</a>
-      </div>
-      <div class="scroll-hint" aria-hidden="true"><span></span></div>
-    </section>
-
-    <!-- ============ TICKER ============ -->
-    <!-- EDIT: skills ticker (second half is a duplicate for the seamless loop) -->
-    <div class="ticker-wrap">
-    <div class="ticker" aria-label="skills">
-      <div class="ticker-track">
-        <span>web dev</span><b>✦</b><span>ui design</span><b>✦</b><span>javascript</span><b>✦</b><span>automation</span><b>✦</b><span>problem solving</span><b>✦</b><span>vibes</span><b>✦</b>
-        <span aria-hidden="true">web dev</span><b>✦</b><span aria-hidden="true">ui design</span><b>✦</b><span aria-hidden="true">javascript</span><b>✦</b><span aria-hidden="true">automation</span><b>✦</b><span aria-hidden="true">problem solving</span><b>✦</b><span aria-hidden="true">vibes</span><b>✦</b>
-      </div>
-    </div>
-    </div>
-
-    <!-- ============ WHAT I DO ============ -->
-    <section class="section" id="skills">
-      <h2 class="section-title reveal"><span class="num">01</span> what i do</h2>
-      <p class="section-sub reveal">the short version: if it's on a screen, i can probably make it.</p>
-      <div class="grid skills">
-        <!-- EDIT: skill cards -->
-        <article class="card skill reveal">
-          <svg viewBox="0 0 48 48" class="icon" aria-hidden="true"><path pathLength="1" d="M16 14 6 24l10 10M32 14l10 10-10 10M27 9l-6 30"/></svg>
-          <h3>build</h3>
-          <p>websites and apps that load fast and don't fold under pressure.</p>
-          <span class="sticker" style="--r:-8deg">clean code</span>
-        </article>
-        <article class="card skill reveal">
-          <svg viewBox="0 0 48 48" class="icon" aria-hidden="true"><path pathLength="1" d="M8 40 30 18l6 6-22 22H8v-6ZM30 18l5-5a4 4 0 0 1 6 6l-5 5"/></svg>
-          <h3>design</h3>
-          <p>interfaces that look good <em>and</em> make sense. both. at the same time.</p>
-          <span class="sticker" style="--r:6deg">pixel perfect</span>
-        </article>
-        <article class="card skill reveal">
-          <svg viewBox="0 0 48 48" class="icon" aria-hidden="true"><path pathLength="1" d="M26 4 10 28h14l-2 16 16-24H24l2-16Z"/></svg>
-          <h3>automate</h3>
-          <p>if you do it twice, i'm writing a script so you never do it a third time.</p>
-          <span class="sticker" style="--r:-4deg">0 manual work</span>
-        </article>
-        <article class="card skill reveal">
-          <svg viewBox="0 0 48 48" class="icon" aria-hidden="true"><path pathLength="1" d="M24 4c8 6 12 14 12 22l-6 8H18l-6-8c0-8 4-16 12-22ZM18 34l-4 10 8-4M30 34l4 10-8-4M24 18a3 3 0 1 0 0 .1"/></svg>
-          <h3>ship</h3>
-          <p>ideas are cheap. i take it from "what if" to live on the internet.</p>
-          <span class="sticker" style="--r:9deg">shipped ✓</span>
-        </article>
-      </div>
-    </section>
-
-    <!-- ============ PROJECTS ============ -->
-    <section class="section" id="work">
-      <h2 class="section-title reveal"><span class="num">02</span> stuff i made</h2>
-      <p class="section-sub reveal">a few things i'm proud of. more cooking.</p>
-      <div class="grid projects">
-        <!-- EDIT: project cards (title, blurb, tags, link) -->
-        <a class="card project reveal" data-tilt href="https://github.com/biniyam69" target="_blank" rel="noopener">
-          <div class="project-art art-1" aria-hidden="true"><i></i><i></i><i></i></div>
-          <span class="badge">certified banger</span>
-          <h3>project one</h3>
-          <p>a short line about what it does and why it slaps. swap me out.</p>
-          <ul class="tags"><li>javascript</li><li>api</li></ul>
-        </a>
-        <a class="card project reveal" data-tilt href="https://github.com/biniyam69" target="_blank" rel="noopener">
-          <div class="project-art art-2" aria-hidden="true"><i></i><i></i><i></i></div>
-          <span class="badge badge-blue">no bugs (allegedly)</span>
-          <h3>project two</h3>
-          <p>the one where i learned way too much at 2am. replace with the real story.</p>
-          <ul class="tags"><li>python</li><li>automation</li></ul>
-        </a>
-        <a class="card project reveal" data-tilt href="https://github.com/biniyam69" target="_blank" rel="noopener">
-          <div class="project-art art-3" aria-hidden="true"><i></i><i></i><i></i></div>
-          <span class="badge">main character energy</span>
-          <h3>project three</h3>
-          <p>this one's lowkey my favorite. tell people what it is here.</p>
-          <ul class="tags"><li>design</li><li>web</li></ul>
-        </a>
-      </div>
-    </section>
-
-    <!-- ============ ARCADE ============ -->
-    <section class="section" id="arcade">
-      <h2 class="section-title reveal"><span class="num">03</span> the arcade</h2>
-      <p class="section-sub reveal">take a break. dodge the bugs 🐛, grab the coffee ☕, ship it 🚀.</p>
-      <div class="arcade reveal">
-        <div class="arcade-hud">
-          <span>score <b id="game-score">0</b></span>
-          <span class="lives" id="game-lives" aria-label="lives">♥♥♥</span>
-          <span>best <b id="game-best">0</b></span>
-        </div>
-        <div class="arcade-screen">
-          <canvas id="game" aria-label="ship it mini game"></canvas>
-          <div class="arcade-overlay" id="game-overlay">
-            <p class="arcade-title">ship it</p>
-            <p id="game-msg">←/→ or drag to move. catch ☕, dodge 🐛.</p>
-            <button class="btn btn-lime" id="game-play" type="button">play</button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ LORE ============ -->
-    <section class="section lore" id="lore">
-      <div class="blob-avatar reveal" aria-hidden="true"><span>b</span></div>
-      <div class="lore-text">
-        <h2 class="section-title reveal"><span class="num">04</span> the lore</h2>
-        <!-- EDIT: about you -->
-        <p class="reveal">hey, i'm biniyam. i like building things that make people go "wait, how'd you do that?" i care about stuff that's fast, clean, and actually fun to use.</p>
-        <p class="reveal">when i'm not at the keyboard i'm probably finding the next thing to get obsessed with. always down to collab on something cool.</p>
-        <ul class="facts reveal">
-          <li><b>based in</b> earth (for now)</li>
-          <li><b>fueled by</b> coffee + curiosity</li>
-          <li><b>status</b> open to cool projects</li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- ============ HMU ============ -->
-    <section class="section hmu" id="hmu">
-      <h2 class="hmu-title reveal">got an idea?<br><span>let's build it.</span></h2>
-      <!-- EDIT: put your real email here -->
-      <a class="btn btn-lime btn-big reveal" data-magnetic href="mailto:odolbiniyam@gmail.com">hmu ✉️</a>
-      <div class="socials reveal">
-        <!-- EDIT: socials -->
-        <a href="https://github.com/biniyam69" target="_blank" rel="noopener">github</a>
-        <a href="https://www.linkedin.com/in/biniyamodol" target="_blank" rel="noopener">linkedin</a>
-        <a href="https://www.instagram.com/till.further.noticeeee" target="_blank" rel="noopener">instagram</a>
-        <a href="https://x.com/BelovedBismarck" target="_blank" rel="noopener">x</a>
-      </div>
-    </section>
+  <main id="world" tabindex="-1">
+    <p class="boot">warming up…</p>
+    <noscript><p class="boot">this site is a little app, so it needs javascript. sorry about that. you can still say hi: odolbiniyam@gmail.com</p></noscript>
   </main>
 
-  <footer class="footer">
-    <p>made with way too much caffeine · © <span id="year">2026</span> biniyam</p>
-    <p class="psst">psst… ↑↑↓↓←→←→ba</p>
-  </footer>
+  <p id="announcer" class="sr-only" role="status" aria-live="polite"></p>
+
+  <dialog class="overlay" id="map" aria-labelledby="map-title">
+    <div class="overlay-inner">
+      <header class="overlay-head">
+        <h2 id="map-title">the map</h2>
+        <button class="tbtn" type="button" data-close aria-label="close map">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </header>
+      <nav class="constellation" id="map-nodes" aria-label="worlds"></nav>
+      <section class="sayhi" aria-labelledby="sayhi-title">
+        <h3 id="sayhi-title">say hi</h3>
+        <div class="sayhi-links">
+          <a href="mailto:odolbiniyam@gmail.com">odolbiniyam@gmail.com</a>
+          <a href="https://github.com/biniyam69" target="_blank" rel="noopener">github</a>
+          <a href="https://www.linkedin.com/in/biniyamodol" target="_blank" rel="noopener">linkedin</a>
+          <a href="https://www.instagram.com/till.further.noticeeee" target="_blank" rel="noopener">instagram</a>
+          <a href="https://x.com/BelovedBismarck" target="_blank" rel="noopener">x</a>
+        </div>
+        <button class="calm" id="btn-calm" type="button" aria-pressed="false">calm mode: reduce motion</button>
+      </section>
+    </div>
+  </dialog>
+
+  <dialog class="overlay search" id="search" aria-label="search">
+    <div class="overlay-inner">
+      <div class="search-panel">
+        <div class="search-field">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M16 16l5 5"/></svg>
+          <input id="search-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="search tracks, projects, books, films…" aria-label="search the universe">
+          <button class="tbtn" type="button" data-close aria-label="close search">esc</button>
+        </div>
+        <div id="search-results" class="search-results"></div>
+        <p id="search-status" class="sr-only" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </dialog>
+
+  <aside class="player" id="player" data-state="idle" aria-label="music player">
+    <div class="player-stage"><div id="yt-slot"></div></div>
+    <p class="player-note" id="player-note" hidden></p>
+    <div class="player-bar">
+      <button class="player-disc" id="player-disc" type="button" aria-expanded="false" aria-controls="player-list" aria-label="music: pick a track"><span class="disc"></span></button>
+      <div class="player-meta" aria-live="polite">
+        <b class="player-title">music</b>
+        <span class="player-artist">tap the disc to pick a track</span>
+      </div>
+      <button class="pbtn" type="button" data-act="toggle" aria-label="play">
+        <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+        <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+      </button>
+      <button class="pbtn" type="button" data-act="next" aria-label="next track">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14l9-7zM17 5h2v14h-2z"/></svg>
+      </button>
+      <a class="pbtn" data-act="open" target="_blank" rel="noopener" aria-label="open on youtube" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L16 8M9 8h7v7" fill="none"/></svg>
+      </a>
+    </div>
+    <ul class="player-list" id="player-list" hidden></ul>
+  </aside>
+
+  <div class="warp" id="warp" aria-hidden="true"></div>
 </body>
 </html>

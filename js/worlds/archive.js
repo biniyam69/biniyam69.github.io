@@ -1,0 +1,13 @@
+// Stub world: satisfies the world contract until the real archive lands.
+export async function mount(root, ctx) {
+  const section = document.createElement('section');
+  section.dataset.worldRoot = '';
+  section.className = 'stub';
+  const h1 = document.createElement('h1');
+  h1.textContent = ctx.world.title;
+  const p = document.createElement('p');
+  p.textContent = 'under construction: the music shelf is coming.';
+  section.append(h1, p);
+  root.append(section);
+  return { unmount() { section.remove(); } };
+}
