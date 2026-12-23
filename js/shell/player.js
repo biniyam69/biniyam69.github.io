@@ -1,6 +1,5 @@
-// Persistent mini player. The dock lives in index.html, outside #world, and is never
-// re-created. YouTube's IFrame API is injected only after the first tap on play.
-// While a track plays its video stays visible (>= 200px); paused collapses to a disc.
+// Persistent mini player; its dock lives in index.html, outside #world. The YouTube API loads on
+// first play. A playing video stays visible (>= 200px); paused collapses to a disc.
 
 const API_SRC = 'https://www.youtube.com/iframe_api';
 const API_TIMEOUT = 10000;

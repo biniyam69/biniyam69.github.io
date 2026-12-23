@@ -27,7 +27,7 @@ function load(storage) {
       }
     }
   } catch {
-    // unreadable storage or corrupt JSON: stay on defaults
+    // unreadable or corrupt: defaults
   }
   return state;
 }
@@ -45,7 +45,7 @@ export function createPrefs(storage = defaultStorage()) {
       try {
         storage.setItem(PREFS_KEY, JSON.stringify(state));
       } catch {
-        // storage refused the write: the in-memory value still holds for this session
+        // write refused: the in-memory value still holds
       }
     },
     all() {

@@ -20,7 +20,7 @@ const syncMotion = () => { root.dataset.motion = reduced() ? 'reduced' : 'full';
 syncMotion();
 motionQuery.addEventListener('change', syncMotion);
 
-/* ---------- content (loaded once, shared by every world) ---------- */
+/* content (loaded once, shared by every world) */
 let content = null;
 let contentPromise = null;
 function getContent() {
@@ -35,7 +35,7 @@ function getContent() {
   return contentPromise;
 }
 
-/* ---------- shell pieces ---------- */
+/* shell pieces */
 const player = createPlayer({ dock: $('#player'), prefs });
 const transition = createTransition($('#warp'), { reduced });
 
@@ -49,7 +49,7 @@ const map = createMap({
   dialog: $('#map'), nav: $('#map-nodes'), trigger: $('#btn-map'), calm: $('#btn-calm'), prefs,
   onMotionChange: syncMotion,
 });
-// search (ui + index code) loads on first use, so it stays out of the initial budget
+// search loads on first use: it stays out of the cold-load budget
 let searchUi = null;
 let searchLoad = null;
 let index = null;
@@ -81,7 +81,7 @@ const searchOpen = () => Boolean(searchUi && searchUi.isOpen());
 $('#btn-search').addEventListener('click', (e) => openSearch(e.currentTarget));
 if (/mac|iphone|ipad/i.test(navigator.platform || navigator.userAgent)) $('#kbd-search').textContent = '⌘K';
 
-/* ---------- world plumbing ---------- */
+/* world plumbing */
 const luminance = (hex) => {
   const n = parseInt(hex.slice(1), 16);
   return (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255;
@@ -156,7 +156,7 @@ function showError(err, retry) {
   worldEl.replaceChildren(section);
 }
 
-/* ---------- router ---------- */
+/* router */
 let current = null; // { id, inst } while a world is mounted
 let token = 0;
 let queue = Promise.resolve();
@@ -244,7 +244,7 @@ addEventListener('hashchange', () => {
 });
 $('.skip').addEventListener('click', (e) => { e.preventDefault(); focusHeading(); });
 
-/* ---------- global keys ---------- */
+/* global keys */
 const isTyping = (el) => el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName));
 const konami = createKonami(() => {
   if (!reduced()) import('./confetti.js').then((m) => m.burst()).catch((err) => console.error(err));
@@ -271,11 +271,11 @@ addEventListener('keydown', (e) => {
   }
 });
 
-/* ---------- go ---------- */
+/* go */
 console.log(
   '%cbiniyam%c  you opened devtools. respect. there are no secrets in here, just static files and a konami code. say hi: odolbiniyam@gmail.com',
   'background:#D4FF3A;color:#0B0B0F;font-weight:900;padding:2px 8px;border-radius:6px', 'color:inherit',
 );
 
 render(true);
-getContent().catch(() => {}); // warm the content for search + player; worlds report failures themselves
+getContent().catch(() => {}); // warm it up; worlds report failures themselves

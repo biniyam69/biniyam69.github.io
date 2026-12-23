@@ -1,5 +1,4 @@
-// Content layer: schemas (as validators) and the loader for content/*.json.
-// Validators return an array of error strings; an empty array means valid.
+// Content schemas (validators return error strings; [] means valid) and the content/*.json loader.
 
 export const TIERS = ['main', 'catalog'];
 export const STATUSES = ['idea', 'prototype', 'shipped'];
@@ -88,7 +87,7 @@ export function validateProject(p) {
   return errors;
 }
 
-const inRange = (v, lo, hi) => typeof v === 'number' && v >= lo && v <= hi;
+const inRange = (v, lo, hi = 1e9) => typeof v === 'number' && v >= lo && v <= hi;
 
 export function validateTrack(t) {
   const { errors, ok } = base(t, TRACK_KEYS);
@@ -109,10 +108,8 @@ export function validateTrack(t) {
   }
   if (t.theme !== undefined && t.theme !== true) errors.push('theme must be true when present');
   const b = t.beat;
-  if (b !== undefined && !(isObj(b) && Object.keys(b).every((k) => k === 'bpm' || k === 'offset')
-    && inRange(b.bpm, 40, 220) && inRange(b.offset, 0, 1e9))) {
-    errors.push('beat must be { bpm: 40 to 220, offset: seconds, 0 or more } and nothing else');
-  }
+  if (b !== undefined && !(b && Object.keys(b).every((k) => k === 'bpm' || k === 'offset')
+    && inRange(b.bpm, 40, 220) && inRange(b.offset, 0))) errors.push('bad beat');
   return errors;
 }
 
@@ -187,7 +184,7 @@ async function loadFile(fetchFn, base, key, validate) {
     if (seen.has(entry.id)) throw new ContentError(file, `duplicate id "${entry.id}"`);
     seen.add(entry.id);
   }
-  if (key === 'music' && data.filter((t) => t.theme).length > 1) throw new ContentError(file, 'at most one track may have theme: true');
+  if (key === 'music' && data.filter((t) => t.theme).length > 1) throw new ContentError(file, 'two themes');
   return data;
 }
 

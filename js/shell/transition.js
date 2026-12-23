@@ -1,6 +1,5 @@
-// Warp transition: a full-screen overlay in the target world's colors.
-// cover() resolves when the screen is fully covered, reveal() when it has cleared.
-// Under reduced motion both resolve immediately and nothing is shown.
+// Warp transition in the target world's colors. cover() resolves once the screen is covered,
+// reveal() once it has cleared; under reduced motion both resolve at once.
 
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 

@@ -265,7 +265,7 @@ test('music: the seven added tracks exist in their categories', () => {
 test('loadContent rejects a music file with two theme tracks', async () => {
   const two = [real.music[0], real.music[1]].map((t) => ({ ...t, theme: true }));
   const f = fakeFetch({ 'music.json': { ok: true, status: 200, json: async () => two } });
-  await assert.rejects(loadContent(f, 'content/'), (err) => err instanceof ContentError && err.file === 'music.json' && /at most one.*theme/.test(err.message));
+  await assert.rejects(loadContent(f, 'content/'), (err) => err instanceof ContentError && err.file === 'music.json' && /two themes/.test(err.message));
 });
 
 // ---- loadContent ----

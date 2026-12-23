@@ -1,6 +1,5 @@
-// Shared open/close behavior for the modal <dialog> overlays (map, search).
-// Native <dialog> gives us the focus trap and Esc; this adds backdrop click,
-// scroll lock, and a reliable "focus goes back to where you were".
+// Open/close for the <dialog> overlays (map, search). Native <dialog> brings the focus trap
+// and Esc; this adds backdrop click, scroll lock and focus restore.
 
 export function createOverlay(dialog, { fallback = null, onOpen, onClose } = {}) {
   let opener = null;
