@@ -20,15 +20,19 @@ function saveBest(v) {
 /**
  * @param {HTMLCanvasElement} canvas
  * @param {{play:HTMLButtonElement, score:Element, best:Element, lives:Element, msg:Element, overlay:Element, screen:Element}} ui
+ * @param {{getBest:()=>number, setBest:(v:number)=>void}} [opts] best-score store; falls back to localStorage
  */
-export function initGame(canvas, ui) {
+export function initGame(canvas, ui, opts) {
+  const getBest = opts ? opts.getBest : loadBest;
+  const setBest = opts ? opts.setBest : saveBest;
   const ctx = canvas.getContext('2d');
   let dpr = 1, W = 0, H = 0;
   let state = null;
   let raf = 0, last = 0;
   let mode = 'idle'; // idle | playing | paused | over
   let inView = false;
-  let best = loadBest();
+  let best = Number(getBest()) || 0;
+  let dead = false;
   const keys = new Set();
   let targetX;
   const sparks = [];
@@ -48,7 +52,6 @@ export function initGame(canvas, ui) {
     draw(0);
   }
 
-  // ---------- drawing ----------
   function drawStars(dt) {
     ctx.fillStyle = '#fff';
     for (const s of stars) {
@@ -62,7 +65,6 @@ export function initGame(canvas, ui) {
 
   function drawPlayer(p, t) {
     const cx = p.x + p.w / 2;
-    // flame
     const flick = 0.6 + Math.sin(t * 40) * 0.2 + Math.random() * 0.2;
     ctx.fillStyle = BLUE;
     ctx.beginPath();
@@ -70,7 +72,6 @@ export function initGame(canvas, ui) {
     ctx.lineTo(cx, p.y + p.h * (0.85 + 0.45 * flick));
     ctx.lineTo(cx + p.w * 0.18, p.y + p.h * 0.85);
     ctx.fill();
-    // body
     ctx.fillStyle = LIME;
     ctx.beginPath();
     ctx.moveTo(cx, p.y);
@@ -78,7 +79,6 @@ export function initGame(canvas, ui) {
     ctx.lineTo(p.x + p.w * 0.22, p.y + p.h * 0.88);
     ctx.quadraticCurveTo(p.x + p.w * 0.1, p.y + p.h * 0.35, cx, p.y);
     ctx.fill();
-    // fins
     ctx.beginPath();
     ctx.moveTo(p.x + p.w * 0.22, p.y + p.h * 0.55);
     ctx.lineTo(p.x, p.y + p.h * 0.95);
@@ -87,7 +87,6 @@ export function initGame(canvas, ui) {
     ctx.lineTo(p.x + p.w, p.y + p.h * 0.95);
     ctx.lineTo(p.x + p.w * 0.75, p.y + p.h * 0.88);
     ctx.fill();
-    // window
     ctx.fillStyle = '#07070A';
     ctx.beginPath();
     ctx.arc(cx, p.y + p.h * 0.42, p.w * 0.13, 0, Math.PI * 2);
@@ -123,7 +122,6 @@ export function initGame(canvas, ui) {
 
   function drawCoffee(it, t) {
     const { x, y, r } = it;
-    // steam
     ctx.strokeStyle = 'rgba(242,242,242,.5)';
     ctx.lineWidth = Math.max(1.2, r * 0.12);
     ctx.beginPath();
@@ -133,13 +131,11 @@ export function initGame(canvas, ui) {
       ctx.quadraticCurveTo(sx + Math.sin(t * 6 + dx * 9) * r * 0.4, y - r * 1.2, sx, y - r * 1.6);
     }
     ctx.stroke();
-    // handle
     ctx.strokeStyle = LIME;
     ctx.lineWidth = Math.max(2, r * 0.22);
     ctx.beginPath();
     ctx.arc(x + r * 0.75, y, r * 0.38, -Math.PI / 2, Math.PI / 2);
     ctx.stroke();
-    // cup
     ctx.fillStyle = LIME;
     ctx.beginPath();
     ctx.moveTo(x - r * 0.8, y - r * 0.7);
@@ -180,7 +176,6 @@ export function initGame(canvas, ui) {
     drawSparks(dt);
   }
 
-  // ---------- loop ----------
   function inputNow() {
     const dir = (keys.has('right') ? 1 : 0) - (keys.has('left') ? 1 : 0);
     if (dir) targetX = undefined;
@@ -188,6 +183,7 @@ export function initGame(canvas, ui) {
   }
 
   function frame(now) {
+    if (dead) return;
     const dt = last ? (now - last) / 1000 : 0;
     last = now;
     if (mode === 'playing') {
@@ -211,7 +207,7 @@ export function initGame(canvas, ui) {
   }
 
   function run() {
-    if (raf) return;
+    if (raf || dead) return;
     last = 0;
     raf = requestAnimationFrame(frame);
   }
@@ -256,52 +252,73 @@ export function initGame(canvas, ui) {
   function gameOver() {
     mode = 'over';
     keys.clear();
-    if (state.score > best) {
+    const isNew = state.score > best; // a tie is not a new best
+    if (isNew) {
       best = state.score;
-      saveBest(best);
+      setBest(best);
       ui.best.textContent = best;
     }
     const line = GAME_OVER_LINES[(Math.random() * GAME_OVER_LINES.length) | 0];
-    const newBest = state.score > 0 && state.score === best ? ' new best 🔥' : '';
+    const newBest = isNew ? ' new best 🔥' : '';
     showOverlay(`${line} score: ${state.score}.${newBest}`, 'run it back');
   }
 
-  // ---------- input ----------
   const KEYMAP = { ArrowLeft: 'left', a: 'left', A: 'left', ArrowRight: 'right', d: 'right', D: 'right' };
-  addEventListener('keydown', (e) => {
+  const onKeyDown = (e) => {
     const k = KEYMAP[e.key];
     if (!k || mode !== 'playing') return;
     if (e.key.startsWith('Arrow')) e.preventDefault();
     keys.add(k);
-  });
-  addEventListener('keyup', (e) => {
+  };
+  const onKeyUp = (e) => {
     const k = KEYMAP[e.key];
     if (k) keys.delete(k);
-  });
+  };
 
   function setTarget(e) {
     const r = canvas.getBoundingClientRect();
     targetX = ((e.clientX - r.left) / r.width) * W;
   }
-  ui.screen.addEventListener('pointerdown', (e) => { if (mode === 'playing') setTarget(e); });
-  ui.screen.addEventListener('pointermove', (e) => {
+  const onDown = (e) => { if (mode === 'playing') setTarget(e); };
+  const onMove = (e) => {
     if (mode !== 'playing') return;
     if (e.pointerType === 'mouse' || e.buttons) setTarget(e);
-  });
-  ui.screen.addEventListener('pointerleave', () => { targetX = undefined; });
-  ui.screen.addEventListener('pointerup', (e) => { if (e.pointerType !== 'mouse') targetX = undefined; });
+  };
+  const onLeave = () => { targetX = undefined; };
+  const onUp = (e) => { if (e.pointerType !== 'mouse') targetX = undefined; };
+  const onHide = () => { if (document.hidden) pause(); };
+  const POINTER = [['pointerdown', onDown], ['pointermove', onMove], ['pointerleave', onLeave], ['pointerup', onUp], ['pointercancel', onUp]];
 
+  addEventListener('keydown', onKeyDown);
+  addEventListener('keyup', onKeyUp);
+  for (const [t, f] of POINTER) ui.screen.addEventListener(t, f);
   ui.play.addEventListener('click', start);
 
-  // ---------- lifecycle ----------
-  document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
+  document.addEventListener('visibilitychange', onHide);
   addEventListener('blur', pause);
-  new IntersectionObserver(([e]) => {
+  const io = new IntersectionObserver(([e]) => {
     inView = e.isIntersecting;
     if (!inView) pause();
-  }, { threshold: 0.35 }).observe(ui.screen);
-  new ResizeObserver(measure).observe(canvas);
+  }, { threshold: 0.35 });
+  io.observe(ui.screen);
+  const ro = new ResizeObserver(measure);
+  ro.observe(canvas);
+
+  function destroy() {
+    dead = true;
+    halt();
+    io.disconnect();
+    ro.disconnect();
+    removeEventListener('keydown', onKeyDown);
+    removeEventListener('keyup', onKeyUp);
+    removeEventListener('blur', pause);
+    document.removeEventListener('visibilitychange', onHide);
+    for (const [t, f] of POINTER) ui.screen.removeEventListener(t, f);
+    ui.play.removeEventListener('click', start);
+    keys.clear();
+    sparks.length = 0;
+  }
 
   measure();
-  return { start, pause, get mode() { return mode; }, get state() { return state; } };
+  return { start, pause, destroy, get mode() { return mode; }, get state() { return state; } };
 }
