@@ -29,6 +29,7 @@ function loadYouTubeApi() {
 
 export function createPlayer({ dock, prefs }) {
   const $ = (sel) => dock.querySelector(sel);
+  const stage = $('.player-stage');
   const ui = {
     slot: $('#yt-slot'), title: $('.player-title'), artist: $('.player-artist'), note: $('#player-note'),
     disc: $('#player-disc'), list: $('#player-list'), toggleBtn: $('[data-act="toggle"]'),
@@ -81,20 +82,29 @@ export function createPlayer({ dock, prefs }) {
   function ensurePlayer() {
     if (ready) return ready;
     ready = loadYouTubeApi().then((YT) => new Promise((resolve, reject) => {
+      const timer = setTimeout(() => reject(new Error('youtube player timed out')), API_TIMEOUT);
       yt = new YT.Player(ui.slot, {
         host: 'https://www.youtube-nocookie.com',
         width: '100%',
         height: '100%',
         playerVars: { playsinline: 1, rel: 0, origin: location.origin },
         events: {
-          onReady: () => resolve(yt),
+          onReady: () => { clearTimeout(timer); resolve(yt); },
           onStateChange: onYtState,
           onError: onYtError,
         },
       });
-      setTimeout(() => reject(new Error('youtube player timed out')), API_TIMEOUT);
     }));
-    ready.catch(() => { ready = null; yt = null; });
+    ready.catch(() => {
+      if (yt) { // YouTube swapped #yt-slot for an iframe: retry needs a fresh slot
+        try { yt.destroy(); } catch { /* half-built */ }
+        ui.slot = document.createElement('div');
+        ui.slot.id = 'yt-slot';
+        stage.replaceChildren(ui.slot);
+      }
+      ready = null;
+      yt = null;
+    });
     return ready;
   }
 
