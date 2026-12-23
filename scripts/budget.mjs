@@ -11,11 +11,15 @@ export const WORLD_IDS = ['archive', 'lab', 'playground', 'secret', 'soon'];
 // static `import ... from '...'`, bare `import '...'` and `export ... from '...'`; never `import(...)`
 const STATIC_IMPORT = /(?:^|[\n;])\s*(?:import|export)\s+(?:[^'"();]*?\s+from\s+)?['"]([^'"]+)['"]/g;
 
+// strings are kept (specifiers live in them); comments are dropped so commented-out imports don't count
+const STRINGS_OR_COMMENTS = /("(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|`(?:\\.|[^`\\])*`)|\/\/[^\n]*|\/\*[\s\S]*?\*\//g;
+const stripComments = (src) => src.replace(STRINGS_OR_COMMENTS, (m, str) => str ?? ' ');
+
 const toPosix = (p) => p.split(sep).join('/');
 
 function staticImports(rootDir, rel) {
   const abs = join(rootDir, rel);
-  const src = readFileSync(abs, 'utf8');
+  const src = stripComments(readFileSync(abs, 'utf8'));
   const out = [];
   for (const m of src.matchAll(STATIC_IMPORT)) {
     const spec = m[1];
@@ -47,13 +51,13 @@ function worldOwner(rel) {
   return m ? m[1] : null;
 }
 
-export function measure(rootDir) {
+export function measure(rootDir, worldIds = WORLD_IDS) {
   const shellSet = closure(rootDir, ['js/app.js', 'js/worlds/entrance.js']);
   const shellFiles = [...shellSet, 'index.html', 'css/base.css', 'css/worlds/entrance.css'].sort();
   const groups = [{ name: 'shell+entrance', files: shellFiles, bytes: total(rootDir, shellFiles), limit: SHELL_LIMIT }];
 
   const crossWorld = [];
-  const owners = ['entrance', ...WORLD_IDS];
+  const owners = ['entrance', ...worldIds];
   for (const id of owners) {
     const mod = `js/worlds/${id}.js`;
     if (!existsSync(join(rootDir, mod))) continue;
