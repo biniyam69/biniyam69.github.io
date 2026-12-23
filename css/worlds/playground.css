@@ -1,4 +1,4 @@
-/* The playground: near-black, lime + blue, sticker-board chaos. Every class is pg- prefixed (stylesheets stay loaded across worlds). */
+/* The playground: near-black, lime + blue, sticker-board chaos. Every class is pg- prefixed. */
 html[data-world="playground"] #world {
   background: radial-gradient(circle at 88% 6%, #3D7BFF2e, transparent 36%), radial-gradient(circle at 4% 46%, #D4FF3A1a, transparent 32%),
     radial-gradient(#ffffff12 1.2px, transparent 1.6px) 0 0 / 26px 26px;
