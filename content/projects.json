@@ -1,0 +1,213 @@
+[
+  {
+    "id": "forj",
+    "title": "FORJ (MACH 1)",
+    "tier": "main",
+    "status": "prototype",
+    "year": 2026,
+    "gist": "you describe a hardware idea, it hands back a design: boards, enclosures, firmware, a parts list. then it checks its own work so you're not the one catching the mistakes. it all lives in a web workspace called MACH-1.",
+    "tags": ["AI", "hardware", "web app"],
+    "concept": "forj",
+    "repo": "private"
+  },
+  {
+    "id": "blk",
+    "title": "BLK",
+    "tier": "main",
+    "status": "shipped",
+    "year": 2024,
+    "gist": "tax and finance, but less of a headache. documents come in and the sensitive bits get redacted, returns get reviewed and approved, and an advisor layer connects the accounts. client work for BLK Tax Services, built with Addition.",
+    "tags": ["AI", "fintech", "client work"],
+    "concept": "blk",
+    "repo": "private"
+  },
+  {
+    "id": "mindbridge",
+    "title": "MindBridge",
+    "tier": "main",
+    "status": "prototype",
+    "year": 2026,
+    "gist": "local-first research software for non-invasive brain-computer interfaces. it records EEG and cleans it up into something you can actually look at. to be clear: not a mind reader, not a decoder. just good signal hygiene.",
+    "tags": ["neurotech", "local-first", "signals"],
+    "concept": "mindbridge",
+    "repo": "private"
+  },
+  {
+    "id": "deepframe",
+    "title": "DeepFrame",
+    "tier": "main",
+    "status": "prototype",
+    "year": 2026,
+    "gist": "a pipeline that turns research into documentary-style videos for YouTube. reading goes in, something watchable comes out.",
+    "tags": ["AI", "video", "pipeline"],
+    "concept": "deepframe",
+    "repo": "private"
+  },
+  {
+    "id": "gymlock",
+    "title": "GymLock",
+    "tier": "catalog",
+    "status": "prototype",
+    "year": 2026,
+    "gist": "webcam pose tracking makes you do your reps before your AI coding agent is allowed to work. no pushups, no code.",
+    "tags": ["computer vision", "dev tools"],
+    "repo": "none"
+  },
+  {
+    "id": "sentry-copilot",
+    "title": "Sentry Copilot",
+    "tier": "catalog",
+    "status": "prototype",
+    "year": 2025,
+    "gist": "a voice-first AI copilot for field technicians: snap a photo for diagnostics, search the manuals, and it talks back.",
+    "tags": ["voice AI", "field service"],
+    "repo": "private"
+  },
+  {
+    "id": "birrwatch",
+    "title": "BirrWatch",
+    "tier": "catalog",
+    "status": "shipped",
+    "year": 2025,
+    "gist": "a live Ethiopian birr vs USD dashboard that shows the official rate next to the parallel one. the gap is the whole story.",
+    "tags": ["data", "dashboard", "Ethiopia"],
+    "repo": "public",
+    "link": "https://github.com/biniyam69/birrwatch"
+  },
+  {
+    "id": "intrinsic-volatility",
+    "title": "Intrinsic Volatility",
+    "tier": "catalog",
+    "status": "shipped",
+    "year": 2026,
+    "gist": "a volatility visualizer for crypto and stocks, with signal breakdowns and AI-written daily summaries.",
+    "tags": ["markets", "data viz", "AI"],
+    "repo": "public",
+    "link": "https://github.com/biniyam69/intrinsic-volatility"
+  },
+  {
+    "id": "crowdgrid",
+    "title": "CrowdGrid",
+    "tier": "catalog",
+    "status": "idea",
+    "year": 2026,
+    "gist": "compute for the people: rent whole GPUs to run approved jobs. still an idea, but a loud one.",
+    "tags": ["GPU", "compute", "marketplace"],
+    "repo": "private"
+  },
+  {
+    "id": "bid-intel",
+    "title": "Bid Intel",
+    "tier": "catalog",
+    "status": "shipped",
+    "year": 2026,
+    "gist": "finds bid opportunities, scores them with AI agents, and puts the good ones on a dashboard.",
+    "tags": ["AI agents", "dashboard"],
+    "repo": "none"
+  },
+  {
+    "id": "equity-bundle-generator",
+    "title": "Equity Bundle Generator",
+    "tier": "catalog",
+    "status": "prototype",
+    "year": 2025,
+    "gist": "a LangGraph state machine that builds standards-compliant equity bundles, forecasting included.",
+    "tags": ["LangGraph", "finance", "AI agents"],
+    "repo": "public",
+    "link": "https://github.com/FinTechTonic/equity-bundle-generator"
+  },
+  {
+    "id": "payment-agents",
+    "title": "Multi-chain payment agents",
+    "tier": "catalog",
+    "status": "prototype",
+    "year": 2026,
+    "gist": "skills that let AI agents pay for things across multiple chains and wallets (x402). robots with a wallet, basically.",
+    "tags": ["AI agents", "payments", "crypto"],
+    "repo": "public",
+    "link": "https://github.com/FinTechTonic/autonomous-agent"
+  },
+  {
+    "id": "creditnexus",
+    "title": "CreditNexus",
+    "tier": "catalog",
+    "status": "prototype",
+    "year": 2026,
+    "gist": "AI that pulls structured data out of credit agreements (FINOS), so nobody has to read them line by line.",
+    "tags": ["AI", "finance", "documents"],
+    "repo": "public",
+    "link": "https://github.com/FinTechTonic/creditnexus"
+  },
+  {
+    "id": "amharic-llm",
+    "title": "Amharic LLM fine-tuning",
+    "tier": "catalog",
+    "status": "prototype",
+    "year": 2024,
+    "gist": "fine-tuning a language model to actually speak Amharic.",
+    "tags": ["LLM", "Amharic", "fine-tuning"],
+    "repo": "public",
+    "link": "https://github.com/10AcademyBatchA/week_7_llm_finetuning_for_amharic_language"
+  },
+  {
+    "id": "human-experience-taste",
+    "title": "Human Experience Taste",
+    "tier": "catalog",
+    "status": "shipped",
+    "year": 2026,
+    "gist": "a published skill that teaches AI agents design and product taste. because \"it works\" is a low bar.",
+    "tags": ["AI agents", "design", "skills"],
+    "repo": "public",
+    "link": "https://github.com/biniyam69/human-experience-taste"
+  },
+  {
+    "id": "formula-one",
+    "title": "Formula One app",
+    "tier": "catalog",
+    "status": "prototype",
+    "year": 2026,
+    "gist": "an F1 app and its backend, built as a collab.",
+    "tags": ["mobile", "backend", "collab"],
+    "repo": "private"
+  },
+  {
+    "id": "investment-app",
+    "title": "Investment app",
+    "tier": "catalog",
+    "status": "prototype",
+    "year": 2026,
+    "gist": "one mobile app to track stocks, real estate, bonds and debt, instead of five tabs and a spreadsheet.",
+    "tags": ["mobile", "finance"],
+    "repo": "private"
+  },
+  {
+    "id": "clipforge",
+    "title": "Clipforge",
+    "tier": "catalog",
+    "status": "prototype",
+    "year": 2026,
+    "gist": "an operating system for a clipping agency: ingest, clip, review, schedule.",
+    "tags": ["video", "workflow", "automation"],
+    "repo": "none"
+  },
+  {
+    "id": "cat3d",
+    "title": "Cat3D",
+    "tier": "catalog",
+    "status": "prototype",
+    "year": 2026,
+    "gist": "a seated cat character, modeled in Blender. no business case, just a cat.",
+    "tags": ["3D", "Blender"],
+    "repo": "none"
+  },
+  {
+    "id": "aeris",
+    "title": "AERIS",
+    "tier": "catalog",
+    "status": "idea",
+    "year": 2026,
+    "gist": "an autonomous intelligent drone concept. so far it lives on paper, which is the safest place for a drone.",
+    "tags": ["drones", "autonomy", "concept"],
+    "repo": "none"
+  }
+]
