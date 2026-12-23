@@ -11,6 +11,7 @@ Every placeholder in the site points back to one of these. Answer what you want 
 - [ ] Nin Deema: what's your story with it? (`story` is empty.)
 - [ ] Any one-line annotations you want on the four starter tracks? (`annotation` is empty on all of them.)
 - [ ] Release years for Voyage, Voyage, Ella, elle l'a and Nin Deema (left blank rather than guessed).
+- [ ] Language and country for each track (removed rather than guessed; only Nuit de folie keeps France, from the 1988 French hit note). Nin Deema especially: which language is it sung in?
 - [ ] Which tracks should go in the other shelves (Classical, Electronic, Ambient, Soundtracks, Experimental, Personal discoveries)? They're empty right now.
 
 ## Laboratory

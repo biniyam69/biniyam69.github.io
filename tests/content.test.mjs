@@ -104,6 +104,21 @@ test('essay: rejects bad status and bad tags', () => {
   assert.ok(validateEssay({ ...goodEssay, tags: 'x' }).some((e) => /tags/.test(e)));
 });
 
+// ---- validators: unknown keys ----
+test('project: a private project cannot smuggle in a github/repoUrl/metrics/client key', () => {
+  for (const key of ['github', 'repoUrl', 'metrics', 'client']) {
+    const errs = validateProject({ ...goodProject, repo: 'private', [key]: 'https://github.com/x/y' });
+    assert.ok(errs.some((e) => e.includes(key) && /unknown/.test(e)), key);
+  }
+});
+
+test('every validator rejects an unknown key', () => {
+  for (const [name, fn, good] of cases) {
+    const errs = fn({ ...good, surprise: 1 });
+    assert.ok(errs.some((e) => /unknown key.*surprise/.test(e)), name);
+  }
+});
+
 // ---- real content ----
 test('every real content entry validates with zero errors', () => {
   const validators = {

@@ -49,8 +49,8 @@
     "tier": "catalog",
     "status": "prototype",
     "year": 2026,
-    "gist": "webcam pose tracking makes you do your reps before your AI coding agent is allowed to work. no pushups, no code.",
-    "tags": ["computer vision", "dev tools"],
+    "gist": "webcam pose tracking makes you do your reps before your AI coding agent will work.",
+    "tags": ["computer vision", "AI coding agents"],
     "repo": "none"
   },
   {
@@ -69,7 +69,7 @@
     "tier": "catalog",
     "status": "shipped",
     "year": 2025,
-    "gist": "a live Ethiopian birr vs USD dashboard that shows the official rate next to the parallel one. the gap is the whole story.",
+    "gist": "a live Ethiopian birr vs USD dashboard, official rate next to the parallel one.",
     "tags": ["data", "dashboard", "Ethiopia"],
     "repo": "public",
     "link": "https://github.com/biniyam69/birrwatch"
@@ -91,8 +91,8 @@
     "tier": "catalog",
     "status": "idea",
     "year": 2026,
-    "gist": "compute for the people: rent whole GPUs to run approved jobs. still an idea, but a loud one.",
-    "tags": ["GPU", "compute", "marketplace"],
+    "gist": "compute for the people: renting whole GPUs to run approved jobs. still an idea.",
+    "tags": ["GPU", "compute"],
     "repo": "private"
   },
   {
@@ -133,7 +133,7 @@
     "tier": "catalog",
     "status": "prototype",
     "year": 2026,
-    "gist": "AI that pulls structured data out of credit agreements (FINOS), so nobody has to read them line by line.",
+    "gist": "AI that pulls structured data out of credit agreements (FINOS).",
     "tags": ["AI", "finance", "documents"],
     "repo": "public",
     "link": "https://github.com/FinTechTonic/creditnexus"
@@ -144,7 +144,7 @@
     "tier": "catalog",
     "status": "prototype",
     "year": 2024,
-    "gist": "fine-tuning a language model to actually speak Amharic.",
+    "gist": "fine-tuning an LLM for Amharic.",
     "tags": ["LLM", "Amharic", "fine-tuning"],
     "repo": "public",
     "link": "https://github.com/10AcademyBatchA/week_7_llm_finetuning_for_amharic_language"
@@ -155,7 +155,7 @@
     "tier": "catalog",
     "status": "shipped",
     "year": 2026,
-    "gist": "a published skill that teaches AI agents design and product taste. because \"it works\" is a low bar.",
+    "gist": "a published skill that teaches AI agents design and product taste.",
     "tags": ["AI agents", "design", "skills"],
     "repo": "public",
     "link": "https://github.com/biniyam69/human-experience-taste"
@@ -167,7 +167,7 @@
     "status": "prototype",
     "year": 2026,
     "gist": "an F1 app and its backend, built as a collab.",
-    "tags": ["mobile", "backend", "collab"],
+    "tags": ["F1", "backend", "collab"],
     "repo": "private"
   },
   {
@@ -176,7 +176,7 @@
     "tier": "catalog",
     "status": "prototype",
     "year": 2026,
-    "gist": "one mobile app to track stocks, real estate, bonds and debt, instead of five tabs and a spreadsheet.",
+    "gist": "one mobile app to track stocks, real estate, bonds and debt.",
     "tags": ["mobile", "finance"],
     "repo": "private"
   },
@@ -187,7 +187,7 @@
     "status": "prototype",
     "year": 2026,
     "gist": "an operating system for a clipping agency: ingest, clip, review, schedule.",
-    "tags": ["video", "workflow", "automation"],
+    "tags": ["video", "workflow"],
     "repo": "none"
   },
   {
@@ -196,7 +196,7 @@
     "tier": "catalog",
     "status": "prototype",
     "year": 2026,
-    "gist": "a seated cat character, modeled in Blender. no business case, just a cat.",
+    "gist": "a seated cat character, modeled in Blender.",
     "tags": ["3D", "Blender"],
     "repo": "none"
   },
@@ -206,7 +206,7 @@
     "tier": "catalog",
     "status": "idea",
     "year": 2026,
-    "gist": "an autonomous intelligent drone concept. so far it lives on paper, which is the safest place for a drone.",
+    "gist": "an autonomous intelligent drone concept. still just an idea.",
     "tags": ["drones", "autonomy", "concept"],
     "repo": "none"
   }

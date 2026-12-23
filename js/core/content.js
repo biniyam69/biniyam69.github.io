@@ -26,9 +26,12 @@ const isHttpUrl = (v) => {
   }
 };
 
-function base(e) {
+function base(e, allowed) {
   if (!isObj(e)) return { errors: ['entry must be an object'], ok: false };
   const errors = [];
+  for (const key of Object.keys(e)) {
+    if (!allowed.includes(key)) errors.push(`unknown key "${key}"`);
+  }
   if (!isStr(e.id)) errors.push('id is required (non-empty string)');
   if (!isStr(e.title)) errors.push('title is required (non-empty string)');
   return { errors, ok: true };
@@ -58,8 +61,17 @@ function checkTags(errors, e, { required = false } = {}) {
   }
 }
 
+const PROJECT_KEYS = ['id', 'title', 'tier', 'status', 'year', 'gist', 'tags', 'concept', 'repo', 'link'];
+const TRACK_KEYS = [
+  'id', 'title', 'artist', 'featuring', 'category', 'year', 'language', 'country',
+  'youtubeId', 'searchUrl', 'annotation', 'story',
+];
+const BOOK_KEYS = ['id', 'title', 'author', 'year', 'status', 'note'];
+const FILM_KEYS = ['id', 'title', 'director', 'year', 'status', 'note'];
+const ESSAY_KEYS = ['id', 'title', 'date', 'tags', 'body', 'status'];
+
 export function validateProject(p) {
-  const { errors, ok } = base(p);
+  const { errors, ok } = base(p, PROJECT_KEYS);
   if (!ok) return errors;
   checkEnum(errors, p, 'tier', TIERS, { required: true });
   checkEnum(errors, p, 'status', STATUSES, { required: true });
@@ -76,7 +88,7 @@ export function validateProject(p) {
 }
 
 export function validateTrack(t) {
-  const { errors, ok } = base(t);
+  const { errors, ok } = base(t, TRACK_KEYS);
   if (!ok) return errors;
   if (!isStr(t.artist)) errors.push('artist is required (non-empty string)');
   checkEnum(errors, t, 'category', MUSIC_CATEGORIES, { required: true });
@@ -96,7 +108,7 @@ export function validateTrack(t) {
 }
 
 export function validateBook(b) {
-  const { errors, ok } = base(b);
+  const { errors, ok } = base(b, BOOK_KEYS);
   if (!ok) return errors;
   checkOptionalStr(errors, b, 'author');
   checkOptionalYear(errors, b);
@@ -106,7 +118,7 @@ export function validateBook(b) {
 }
 
 export function validateFilm(f) {
-  const { errors, ok } = base(f);
+  const { errors, ok } = base(f, FILM_KEYS);
   if (!ok) return errors;
   checkOptionalStr(errors, f, 'director');
   checkOptionalYear(errors, f);
@@ -116,7 +128,7 @@ export function validateFilm(f) {
 }
 
 export function validateEssay(e) {
-  const { errors, ok } = base(e);
+  const { errors, ok } = base(e, ESSAY_KEYS);
   if (!ok) return errors;
   checkEnum(errors, e, 'status', ESSAY_STATUSES, { required: true });
   checkTags(errors, e);
