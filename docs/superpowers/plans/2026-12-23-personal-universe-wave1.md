@@ -17,7 +17,7 @@
 - Lime `#D4FF3A` is the signature in every world; blue `#3D7BFF`; **no pink/magenta**. Mind (wave 2) is the light world.
 - Never invent personal facts. Missing → neutral "coming soon" for visitors + a line in `docs/owner-questions.md`.
 - Case files are **abstract**: 2–4 line gist, a concept animation, status tag, broad tech words. No internals, client data, metrics, or code links for private repos.
-- Named clients only: BLK, Addition. a former client, a former client, a former client never appear.
+- Named clients only: BLK, Addition. Three former clients (not named) never appear.
 - No copy like "passionate about innovation", "building the future", "welcome to my portfolio".
 - Sound is opt-in: no audio until a user gesture; mute always reachable; pref `sound` defaults `false`.
 - Every canvas/rAF loop stops on `document.hidden`, on leaving its world (`unmount`), and when offscreen.
@@ -48,7 +48,7 @@
   - Categories (music): `Classical, Electronic, Synth-pop, Ethiopian music, Soundtracks, Ambient, Experimental, Personal discoveries`
 
 - [ ] **Step 1:** Research YouTube IDs for the 4 tracks (web search), and keep only IDs whose oEmbed (`https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=<id>&format=json`) title contains the song title. Unverified → omit `youtubeId`, keep `searchUrl`. Record which were verified in the ledger.
-- [ ] **Step 2:** Write `tests/content.test.mjs`: each validator rejects a missing `id`/`title` and a bad enum; **every entry in the real `content/*.json` validates with zero errors**; project ids are unique; exactly 4 projects have `tier:'main'` with ids `forj, blk, mindbridge, deepframe`; no entry anywhere mentions `a former client|a former client|a former client` (case-insensitive); no private-repo project has `link`; books/films/essays are `[]`; `loadContent` rejects with the failing file name when `fetchFn` 404s.
+- [ ] **Step 2:** Write `tests/content.test.mjs`: each validator rejects a missing `id`/`title` and a bad enum; **every entry in the real `content/*.json` validates with zero errors**; project ids are unique; exactly 4 projects have `tier:'main'` with ids `forj, blk, mindbridge, deepframe`; no entry anywhere mentions the three dropped former clients (not named here; the test stores them encoded); no private-repo project has `link`; books/films/essays are `[]`; `loadContent` rejects with the failing file name when `fetchFn` 404s.
 - [ ] **Step 3:** `node --test "tests/*.test.mjs"` → new tests FAIL (module missing).
 - [ ] **Step 4:** Write `js/core/content.js` and the JSON files. Main gists are abstract (spec). Catalog: GymLock, Sentry Copilot, BirrWatch, Intrinsic Volatility, CrowdGrid, Bid Intel, Equity Bundle Generator, multi-chain payment agents, CreditNexus, Amharic LLM fine-tuning, Human Experience Taste, Formula One app, Investment app, Clipforge, Cat3D, AERIS — one line each, status honest, `year` from repo dates. Music `annotation`/`story` are `null`. `owner-questions.md` lists every placeholder (Nin Deema context, track stories, Origins, Mind, AERIS details, Addition vs Addition Plus naming, photos).
 - [ ] **Step 5:** Tests PASS. Commit `feat: content layer and validators`.

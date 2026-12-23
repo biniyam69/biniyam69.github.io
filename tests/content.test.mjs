@@ -158,11 +158,30 @@ test('catalog holds the sixteen listed projects', () => {
   assert.ok(catalog.some((p) => p.id === 'aeris' && p.status === 'idea'));
 });
 
-test('no entry or owner doc mentions the dropped names', () => {
-  const banned = /a former client|a former client|a former client/i;
-  for (const file of FILES) assert.ok(!banned.test(read(file)), `${file}.json`);
-  const doc = readFileSync(new URL('../docs/owner-questions.md', import.meta.url), 'utf8');
-  assert.ok(!banned.test(doc), 'docs/owner-questions.md');
+// The owner asked for three former clients to be dropped from the repo entirely, so the guard
+// stores their names base64-encoded (never in plain text) and decodes them at test time.
+const DROPPED = ['c2lnbmFsbHk=', 'Y2hpbGwteg==', 'cG93ZXIgdXAgcGxhemE='].map((b) => Buffer.from(b, 'base64').toString());
+// case-insensitive; any run of spaces or hyphens (or none at all) between the words
+const bannedRe = new RegExp(DROPPED.map((n) => n.split(/[\s-]+/).join('[\\s-]*')).join('|'), 'i');
+
+test('the dropped-names guard tolerates case, spaces and hyphens', () => {
+  for (const name of DROPPED) {
+    const words = name.split(/[\s-]+/);
+    for (const sep of ['', ' ', '-', '  ']) {
+      assert.ok(bannedRe.test(words.join(sep)), `${sep.length} separator`);
+      assert.ok(bannedRe.test(`x ${words.join(sep).toUpperCase()} y`), `upper, ${sep.length} separator`);
+    }
+  }
+  assert.ok(!bannedRe.test('BLK tax services and Addition Plus'));
+});
+
+test('no entry, owner doc, spec or plan mentions the dropped names', () => {
+  for (const file of FILES) assert.ok(!bannedRe.test(read(file)), `${file}.json`);
+  const docs = ['docs/owner-questions.md', 'docs/superpowers/specs/2026-12-23-personal-universe-design.md',
+    'docs/superpowers/plans/2026-12-23-personal-universe-wave1.md', 'README.md'];
+  for (const f of docs) {
+    assert.ok(!bannedRe.test(readFileSync(new URL(`../${f}`, import.meta.url), 'utf8')), f);
+  }
 });
 
 test('no private-repo (or repo-less) project has a link', () => {

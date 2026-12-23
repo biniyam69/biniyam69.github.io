@@ -22,7 +22,7 @@ Personal philosophy (supplied): **engineering, classical music and gym.**
 - **Everything else goes in a light "catalog" of cool projects / ideas** — one line each, no deep dives.
   AERIS (autonomous drone concept, from the brief) lives here as an idea.
 - **Clients that may be named publicly: BLK (Tax Services) and Addition (Addition Plus / Addition LLC).**
-  a former client, a former client and a former client are dropped entirely.
+  Three former clients (not named) are dropped entirely.
 - **Music: start with his four tracks** (Voyage, Voyage — Desireless; Nuit de folie; Ella, elle l'a — France Gall;
   Nin Deema — Ali Birraa feat. Magi Harun). More will be added later.
 - Voice: relaxed Gen Z humor + genuine intellectual curiosity, from the earlier round. Serious writing and absurd
