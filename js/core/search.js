@@ -16,7 +16,7 @@ const SOURCES = [
   {
     key: 'projects', world: 'lab', kind: 'project',
     subtitle: (p) => p.gist || p.status || '',
-    extra: (p) => [...(p.tags || []), p.status, p.concept],
+    extra: (p) => [...(p.tags || []), p.status, p.concept, p.gist],
   },
   {
     key: 'music', world: 'archive', kind: 'track',

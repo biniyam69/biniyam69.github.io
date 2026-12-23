@@ -246,3 +246,19 @@ test('apostrophe titles are found by the apostrophe-less query (straight and cur
   assert.deepEqual(flat(search(i, 'dont stop')), ['dont']);
   assert.deepEqual(flat(search(i, "don't stop")), ['dont']);
 });
+
+test('search finds a project by a word that only appears in its gist', () => {
+  assert.deepEqual(flat(search(idx, 'forge')), ['forj']);
+  assert.deepEqual(flat(search(idx, 'depth')), ['deep']);
+  // a title hit still outranks a gist-only hit
+  const withGist = buildIndex({ projects: [
+    { id: 'g', title: 'Gist only', gist: 'mentions a lighthouse', tags: [] },
+    { id: 't', title: 'Lighthouse', gist: 'unrelated', tags: [] },
+  ] });
+  assert.deepEqual(flat(search(withGist, 'lighthouse')), ['t', 'g']);
+});
+
+test('the real projects are searchable by gist words (tax, EEG, drone)', () => {
+  const real_ = buildIndex(real);
+  for (const q of ['tax', 'EEG', 'drone']) assert.ok(flat(search(real_, q)).length > 0, q);
+});
