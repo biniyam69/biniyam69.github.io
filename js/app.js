@@ -2,12 +2,9 @@
 import { loadContent } from './core/content.js';
 import { WORLDS, parseHash, toHash } from './core/router.js';
 import { createPrefs } from './core/prefs.js';
-import { buildIndex } from './core/search.js';
 import { createKonami } from './lib/konami.js';
-import { burst } from './confetti.js';
 import { createTransition } from './shell/transition.js';
 import { createMap } from './shell/map.js';
-import { createSearchUI } from './shell/search-ui.js';
 import { createPlayer } from './shell/player.js';
 
 const $ = (sel) => document.querySelector(sel);
@@ -25,13 +22,11 @@ motionQuery.addEventListener('change', syncMotion);
 
 /* ---------- content (loaded once, shared by every world) ---------- */
 let content = null;
-let index = null;
 let contentPromise = null;
 function getContent() {
   if (!contentPromise) {
     contentPromise = loadContent().then((c) => {
       content = c;
-      index = buildIndex(c);
       player.setTracks(c.music);
       return c;
     });
@@ -54,11 +49,36 @@ const map = createMap({
   dialog: $('#map'), nav: $('#map-nodes'), trigger: $('#btn-map'), calm: $('#btn-calm'), prefs,
   onMotionChange: syncMotion,
 });
-const searchUi = createSearchUI({
-  dialog: $('#search'), input: $('#search-input'), results: $('#search-results'),
-  status: $('#search-status'), trigger: $('#btn-search'), getIndex: () => index,
-  navigate: (w, e) => navigate(w, e),
-});
+// search (ui + index code) loads on first use, so it stays out of the initial budget
+let searchUi = null;
+let searchLoad = null;
+let index = null;
+function loadSearch() {
+  if (!searchLoad) {
+    searchLoad = Promise.all([import('./shell/search-ui.js'), import('./core/search.js')]).then(([ui, core]) => {
+      searchUi = ui.createSearchUI({
+        dialog: $('#search'), input: $('#search-input'), results: $('#search-results'),
+        status: $('#search-status'), trigger: $('#btn-search'),
+        getIndex: () => {
+          if (!content) return null;
+          if (!index) index = core.buildIndex(content);
+          return index;
+        },
+        navigate: (w, e) => navigate(w, e),
+      });
+      return searchUi;
+    });
+    searchLoad.catch((err) => { searchLoad = null; console.error('search failed to load', err); });
+  }
+  return searchLoad;
+}
+async function openSearch(from = document.activeElement) {
+  const ui = await loadSearch().catch(() => null);
+  if (ui) ui.open(from);
+}
+const toggleSearch = (from = document.activeElement) => (searchUi && searchUi.isOpen() ? searchUi.close() : openSearch(from));
+const searchOpen = () => Boolean(searchUi && searchUi.isOpen());
+$('#btn-search').addEventListener('click', (e) => openSearch(e.currentTarget));
 if (/mac|iphone|ipad/i.test(navigator.platform || navigator.userAgent)) $('#kbd-search').textContent = '⌘K';
 
 /* ---------- world plumbing ---------- */
@@ -158,7 +178,7 @@ async function show(route, my, first) {
   }
 
   map.close({ restore: false });
-  searchUi.close({ restore: false });
+  if (searchUi) searchUi.close({ restore: false });
   if (!first) await transition.cover(world.theme);
   if (my !== token) return;
 
@@ -167,7 +187,9 @@ async function show(route, my, first) {
   applyMeta(world);
   scrollTo({ top: 0, behavior: 'instant' });
 
+  const retry = () => { queue = queue.then(run).catch((e) => console.error(e)); };
   const run = async () => {
+    if (my !== token) return; // a newer navigation owns the mount now
     worldEl.replaceChildren();
     try {
       const file = world.ready ? world.id : 'soon';
@@ -182,10 +204,12 @@ async function show(route, my, first) {
         navigate: (w, e) => navigate(w, e),
       };
       const inst = await mod.mount(worldEl, ctx);
+      if (my !== token) { inst.unmount(); return; } // superseded during mount
       current = { id: world.id, inst };
     } catch (err) {
       console.error(err);
-      showError(err, run);
+      if (my !== token) return;
+      showError(err, retry);
       current = { id: world.id, inst: null };
     }
     focusHeading();
@@ -211,29 +235,36 @@ function navigate(world, entry) {
   location.hash = target;
 }
 
-addEventListener('hashchange', () => render());
+addEventListener('hashchange', () => {
+  // in-page anchors (e.g. the skip link) are not routes
+  if (location.hash && !location.hash.startsWith('#/')) return;
+  render();
+});
+$('.skip').addEventListener('click', (e) => { e.preventDefault(); focusHeading(); });
 
 /* ---------- global keys ---------- */
 const isTyping = (el) => el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName));
-const konami = createKonami(() => { if (!reduced()) burst(); });
+const konami = createKonami(() => {
+  if (!reduced()) import('./confetti.js').then((m) => m.burst()).catch((err) => console.error(err));
+});
 
 addEventListener('keydown', (e) => {
   if (isTyping(e.target)) {
-    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); searchUi.toggle(); }
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); toggleSearch(); }
     return;
   }
   konami(e.key);
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
     e.preventDefault();
     if (map.isOpen()) map.close({ restore: false });
-    searchUi.toggle();
+    toggleSearch();
     return;
   }
   if (e.ctrlKey || e.metaKey || e.altKey) return;
-  if (e.key === '/' && !map.isOpen() && !searchUi.isOpen()) {
+  if (e.key === '/' && !map.isOpen() && !searchOpen()) {
     e.preventDefault();
-    searchUi.open();
-  } else if ((e.key === 'm' || e.key === 'M') && !searchUi.isOpen()) {
+    openSearch();
+  } else if ((e.key === 'm' || e.key === 'M') && !searchOpen()) {
     map.toggle();
   }
 });

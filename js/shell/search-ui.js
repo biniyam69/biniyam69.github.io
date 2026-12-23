@@ -91,8 +91,6 @@ export function createSearchUI({ dialog, input, results, status, trigger, getInd
     else list[i - 1].focus();
   });
 
-  trigger.addEventListener('click', () => overlay.open(trigger));
-
   return {
     open: (from) => overlay.open(from),
     close: overlay.close,
