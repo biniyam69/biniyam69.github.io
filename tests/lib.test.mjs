@@ -47,3 +47,10 @@ test('konami fires again on a second full sequence', () => {
   [...SEQ, ...SEQ].forEach(feed);
   assert.equal(hits, 2);
 });
+
+test('konami fires with an extra leading ArrowUp (up x3)', () => {
+  let hits = 0;
+  const feed = createKonami(() => hits++);
+  ['ArrowUp', ...SEQ].forEach(feed);
+  assert.equal(hits, 1);
+});

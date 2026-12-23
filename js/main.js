@@ -40,3 +40,6 @@ const konami = createKonami(() => {
 addEventListener('keydown', (e) => konami(e.key));
 
 $('#year').textContent = new Date().getFullYear();
+
+// tells the inline safety timer in index.html that animations are wired up
+window.__siteReady = true;

@@ -2,16 +2,16 @@ const SEQUENCE = ['arrowup', 'arrowup', 'arrowdown', 'arrowdown', 'arrowleft', '
 
 /**
  * Returns a key handler; calls onMatch every time the konami code is completed.
- * On a wrong key, progress resets and the key is re-checked as a fresh start.
+ * Keeps the last N keys and matches against the whole sequence, so extra or
+ * wrong keys before a correct run never block it (e.g. up-up-up-down-...).
  */
 export function createKonami(onMatch) {
-  let pos = 0;
+  let recent = [];
   return (key) => {
-    const k = String(key).toLowerCase();
-    if (k !== SEQUENCE[pos]) pos = 0;
-    if (k === SEQUENCE[pos]) pos++;
-    if (pos === SEQUENCE.length) {
-      pos = 0;
+    recent.push(String(key).toLowerCase());
+    if (recent.length > SEQUENCE.length) recent.shift();
+    if (recent.length === SEQUENCE.length && recent.every((k, i) => k === SEQUENCE[i])) {
+      recent = [];
       onMatch();
     }
   };

@@ -226,9 +226,12 @@ export function initGame(canvas, ui) {
     ui.msg.textContent = msg;
     ui.play.textContent = label;
     ui.overlay.classList.remove('hidden');
+    ui.overlay.inert = false;
+    if (inView) ui.play.focus({ preventScroll: true });
   }
 
   function start() {
+    if (mode === 'playing') return; // never restart a live run
     if (mode === 'paused') {
       mode = 'playing';
     } else {
@@ -237,7 +240,9 @@ export function initGame(canvas, ui) {
       mode = 'playing';
       updateHud();
     }
+    ui.play.blur();
     ui.overlay.classList.add('hidden');
+    ui.overlay.inert = true; // hidden button can't be focused or pressed mid-run
     run();
   }
 
