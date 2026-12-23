@@ -128,7 +128,11 @@ export async function mount(root, ctx) {
   colB.append(dp, lp);
   root.append(section);
 
-  // game
+  // game (a returning visitor's best from the old standalone page moves into prefs once)
+  try {
+    const old = Number(localStorage.getItem('shipit-best'));
+    if (!ctx.prefs.get('shipitBest') && old > 0) ctx.prefs.set('shipitBest', old);
+  } catch { /* storage blocked: start fresh */ }
   const game = initGame(canvas, { play, score, best, lives, msg, overlay, screen }, {
     getBest: () => ctx.prefs.get('shipitBest'),
     setBest: (v) => ctx.prefs.set('shipitBest', v),

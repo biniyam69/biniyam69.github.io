@@ -8,23 +8,12 @@ const GAME_OVER_LINES = [
   'the bugs won this round fr',
   'ngl that was kinda close',
 ];
-const BEST_KEY = 'shipit-best';
-
-function loadBest() {
-  try { return Number(localStorage.getItem(BEST_KEY)) || 0; } catch { return 0; }
-}
-function saveBest(v) {
-  try { localStorage.setItem(BEST_KEY, String(v)); } catch { /* private mode: ignore */ }
-}
-
 /**
  * @param {HTMLCanvasElement} canvas
  * @param {{play:HTMLButtonElement, score:Element, best:Element, lives:Element, msg:Element, overlay:Element, screen:Element}} ui
- * @param {{getBest:()=>number, setBest:(v:number)=>void}} [opts] best-score store; falls back to localStorage
+ * @param {{getBest:()=>number, setBest:(v:number)=>void}} opts best-score store
  */
-export function initGame(canvas, ui, opts) {
-  const getBest = opts ? opts.getBest : loadBest;
-  const setBest = opts ? opts.setBest : saveBest;
+export function initGame(canvas, ui, { getBest, setBest }) {
   const ctx = canvas.getContext('2d');
   let dpr = 1, W = 0, H = 0;
   let state = null;
@@ -186,6 +175,7 @@ export function initGame(canvas, ui, opts) {
     if (dead) return;
     const dt = last ? (now - last) / 1000 : 0;
     last = now;
+    if (mode === 'playing' && document.querySelector('dialog[open]')) pause(); // map or search took over
     if (mode === 'playing') {
       const prevScore = state.score;
       const prevLives = state.lives;
@@ -267,6 +257,7 @@ export function initGame(canvas, ui, opts) {
   const onKeyDown = (e) => {
     const k = KEYMAP[e.key];
     if (!k || mode !== 'playing') return;
+    if (e.target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || document.querySelector('dialog[open]')) return;
     if (e.key.startsWith('Arrow')) e.preventDefault();
     keys.add(k);
   };
