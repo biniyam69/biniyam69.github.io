@@ -87,7 +87,7 @@
   position: absolute; left: 7%; top: 0; width: 86%; aspect-ratio: 1; z-index: 0;
   transform: translateY(-4%); transition: transform .65s var(--ease-out);
 }
-.disc {
+.a-disc {
   width: 100%; height: 100%; border-radius: 50%;
   background:
     radial-gradient(circle, #0c0805 0 3%, var(--s-b) 3.5% 19%, #0c0805 19.5% 22%, transparent 22.5%),
@@ -96,7 +96,7 @@
   box-shadow: 0 0 0 1px #000, 0 6px 14px -4px #000;
 }
 .is-out .record { transform: translateY(-26%); }
-.is-spin .disc { animation: a-spin 2.2s linear infinite; }
+.is-spin .a-disc { animation: a-spin 2.2s linear infinite; }
 
 .sleeve {
   position: relative; z-index: 1; display: block; width: 100%; height: 100%; padding: 0; overflow: hidden; cursor: pointer;

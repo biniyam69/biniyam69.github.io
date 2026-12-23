@@ -138,7 +138,7 @@ export async function mount(root, ctx) {
     const stack = h('div', 'stack');
     const record = h('div', 'record');
     record.setAttribute('aria-hidden', 'true');
-    record.append(h('div', 'disc'));
+    record.append(h('div', 'a-disc'));
 
     const sleeve = h('button', 'sleeve');
     sleeve.type = 'button';

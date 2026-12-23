@@ -104,6 +104,8 @@ function applyMeta(world) {
 
 function loadCss(name) {
   const href = `css/worlds/${name}.css`;
+  // bare class names: only the current world's sheet stays live
+  for (const l of document.querySelectorAll('link[data-world]')) l.disabled = l.dataset.world !== name;
   if (document.querySelector(`link[data-world="${name}"]`)) return Promise.resolve();
   return new Promise((resolve) => {
     const link = document.createElement('link');
