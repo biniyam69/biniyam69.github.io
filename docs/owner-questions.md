@@ -5,6 +5,7 @@ Every placeholder in the site points back to one of these. Answer what you want 
 ## Music
 - [ ] Nin Deema: what's the recording context (year, album, story)? It isn't written from memory on purpose, so it needs your source or your own words.
 - [ ] Nin Deema: the YouTube upload I found is a fan upload ("Ali Birra   Nin deema (Oromo Music)"), not an official one. Is that the version you mean, or do you have a better link?
+- [ ] Nuit de folie: the official clip (Début de Soirée channel) refuses embedding, so the site plays the INA archive upload ("Début de soirée "Nuit de folie" | Archive INA", INA Chansons). Is that fine, or do you have a version you prefer?
 - [ ] Voyage, Voyage: what's your story with it? (`story` is empty.)
 - [ ] Nuit de folie: what's your story with it? (`story` is empty.)
 - [ ] Ella, elle l'a: what's your story with it? (`story` is empty.)

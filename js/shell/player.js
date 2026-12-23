@@ -40,6 +40,8 @@ export function createPlayer({ dock, prefs }) {
   let yt = null;
   let ready = null;
   let state = 'idle'; // idle | loading | playing | paused
+  let failed = null; // embed refused: its next tap opens YouTube
+  const href = (t) => (t.youtubeId ? `https://www.youtube.com/watch?v=${t.youtubeId}` : t.searchUrl);
 
   const emit = () => {
     const detail = { track: cur, state, playing: state === 'playing', sound: prefs.get('sound') };
@@ -59,7 +61,7 @@ export function createPlayer({ dock, prefs }) {
       : 'tap the disc to pick a track';
     ui.toggleBtn.setAttribute('aria-label', state === 'playing' || state === 'loading' ? 'pause' : 'play');
     ui.openLink.hidden = !cur;
-    if (cur) ui.openLink.href = cur.youtubeId ? `https://www.youtube.com/watch?v=${cur.youtubeId}` : cur.searchUrl;
+    if (cur) ui.openLink.href = href(cur);
     for (const b of ui.list.querySelectorAll('button')) {
       b.setAttribute('aria-current', String(Boolean(cur) && b.dataset.id === cur.id));
     }
@@ -105,7 +107,8 @@ export function createPlayer({ dock, prefs }) {
 
   function onYtError() {
     setNote("youtube won't play this one in the embed. use the arrow to open it there.");
-    setState('paused');
+    failed = cur;
+    setState('idle');
   }
 
   function find(input) {
@@ -115,6 +118,8 @@ export function createPlayer({ dock, prefs }) {
   function play(input) {
     const track = find(input);
     if (!track) return;
+    if (failed && failed.id === track.id) return void window.open(href(track), '_blank', 'noopener');
+    failed = null;
     cur = track;
     setNote('');
     if (!track.youtubeId) {
