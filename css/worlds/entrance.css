@@ -1,5 +1,4 @@
-/* the entrance: near-black, lime, a little blue */
-.ent { position: relative; isolation: isolate; overflow: clip; padding: 0 20px 140px; --rx: min(44vw, 520px); --k: .3; }
+.ent { position: relative; isolation: isolate; overflow: clip; padding: 0 20px 140px; --rx: min(45vw, 540px); --k: .3; }
 
 .ent::before {
   content: ""; position: absolute; inset: -10% -10% auto; height: 980px; max-height: 100%; z-index: -1; pointer-events: none;
@@ -9,14 +8,14 @@
   animation: ent-drift 16s ease-in-out infinite alternate;
 }
 
-/* hero */
-.ent-stage { position: relative; max-width: 1180px; margin: 0 auto; height: clamp(300px, 38vw, 460px); }
-.ent-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; }
+.ent-hero { position: relative; max-width: 1180px; margin: 0 auto; }
+.ent-stage { position: relative; height: clamp(300px, 38vw, 460px); }
+.ent-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y pinch-zoom; }
 .ent-name { position: relative; margin: 0; text-align: center; font: 900 clamp(56px, 17vw, 200px)/1 var(--display); letter-spacing: -.04em; text-transform: lowercase; }
 .ent-line { margin: 6px auto 0; max-width: 42ch; text-align: center; font: 600 clamp(16px, 2.4vw, 22px)/1.4 var(--mono); color: var(--ink-2); }
 .ent-line::after { content: ""; display: block; width: 56px; height: 3px; margin: 22px auto 0; border-radius: 3px; background: var(--lime); }
 
-/* skill chips: the list squashes a circle into an ellipse, each chip un-squashes itself */
+/* chips orbit: the list squashes a circle into an ellipse, each chip un-squashes itself */
 .ent-orbit { position: absolute; left: 50%; top: 50%; width: 0; height: 0; margin: 0; padding: 0; list-style: none; transform: scaleY(var(--k)); pointer-events: none; --o: translateX(var(--rx)); --u: scaleY(calc(1 / var(--k))); }
 .ent-orbit::before {
   content: ""; position: absolute; width: calc(var(--rx) * 2); height: calc(var(--rx) * 2); left: calc(var(--rx) * -1); top: calc(var(--rx) * -1);
@@ -30,15 +29,14 @@
 }
 .chip.alt { color: #9DBBFF; border-color: rgba(61, 123, 255, .6); }
 
-/* calm or no canvas: static name, chips in a row */
+/* calm, no canvas, or phone: chips in a row */
 .is-static .ent-stage { height: auto; padding-top: 6vh; }
 .is-static .ent-name { color: var(--lime); }
-.is-static .ent-orbit { position: static; width: auto; height: auto; transform: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 34px 0 14px; }
-.is-static .ent-orbit::before { display: none; }
-.is-static .ent-orbit li { position: static; animation: none; }
-.is-static .chip { transform: none; }
+.flat .ent-orbit { position: static; width: auto; height: auto; transform: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 34px 0 14px; }
+.flat .ent-orbit::before { display: none; }
+.flat .ent-orbit li { position: static; animation: none; }
+.flat .chip { transform: none; }
 
-/* portals */
 .ent-doors { max-width: 1180px; margin: clamp(40px, 8vw, 84px) auto 0; }
 .ent-doors h2, .ent-hi { font: 900 clamp(28px, 5vw, 44px)/1 var(--display); letter-spacing: -.03em; text-transform: lowercase; margin: 0 0 6px; }
 .ent-hint { margin: 0 0 22px; font: 600 13px/1 var(--mono); color: var(--ink-2); }
@@ -63,7 +61,6 @@
 .num { position: absolute; top: 14px; right: 14px; font: 700 11px/1 var(--mono); padding: 5px 8px; border-radius: 999px; border: 1px solid currentColor; opacity: .7; }
 .soon { position: absolute; top: 14px; right: 50px; font: 700 10px/1 var(--mono); text-transform: uppercase; letter-spacing: .08em; padding: 4px 7px; border-radius: 999px; background: color-mix(in srgb, var(--pa) 22%, transparent); }
 
-/* each door previews its world's palette with a small loop */
 .sw { position: relative; display: block; width: 44px; height: 44px; border-radius: 14px; overflow: hidden; background: var(--pb); border: 2px solid var(--pa); }
 .sw::before, .sw::after { content: ""; position: absolute; }
 [data-w="archive"] .sw { border-radius: 50%; background: repeating-radial-gradient(#2a1d14 0 2px, #120c08 2px 4px); animation: spin 3s linear infinite; }
@@ -78,26 +75,25 @@
 [data-w="mind"] .sw { background: #fff; border-color: #14141B; }
 [data-w="mind"] .sw::before { left: 6px; top: 20px; height: 8px; width: 0; background: var(--pa); opacity: .6; animation: ent-mark 2.4s ease-in-out infinite alternate; }
 
-/* footer: say hi + the hidden door */
 .ent-foot { position: relative; max-width: 1180px; margin: clamp(56px, 9vw, 96px) auto 0; text-align: center; }
 .ent-foot .ent-hi { font: 700 13px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); margin-bottom: 14px; }
 .ent-door {
-  position: absolute; left: -10px; bottom: -118px; width: 44px; height: 44px; padding: 0; cursor: pointer;
+  position: absolute; left: -10px; top: -22px; width: 44px; height: 44px; padding: 0; cursor: pointer;
   background: none; border: 0; border-radius: 10px; color: var(--ink); opacity: .16;
   font: 700 20px/1 var(--mono); transition: opacity .3s, color .3s, transform .3s var(--ease-pop);
 }
 .ent-door:hover, .ent-door:focus-visible { opacity: 1; color: var(--lime); transform: translateX(4px); }
 
 @media (max-width: 720px) {
-  .ent { --rx: calc(50vw - 92px); --k: 1.3; padding-bottom: 150px; }
-  .ent-stage { height: 330px; }
+  .ent { padding-bottom: 150px; }
+  .ent-stage { height: 190px; }
+  .flat .ent-orbit { margin: 6px 0 22px; }
   .chip { font-size: 11px; padding: 8px 11px; }
   .ent-portals { grid-template-columns: 1fr; }
   .portal { display: grid; grid-template-columns: 44px 1fr; column-gap: 14px; align-items: center; min-height: 0; padding: 14px 54px 14px 14px; }
   .sw { grid-row: span 3; }
   .pt, .pd { margin: 0; }
   .soon { position: static; grid-column: 2; justify-self: start; margin-top: 6px; }
-  .ent-door { bottom: -108px; }
 }
 
 @keyframes ent-orbit {

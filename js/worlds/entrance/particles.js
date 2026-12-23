@@ -1,11 +1,11 @@
 // Pure helpers for the entrance name particles (no DOM).
 
-const SPRING = 60; // pull toward home
-const DAMP = 11; // a little under critical: settles with a tiny wobble
+const SPRING = 60;
+const DAMP = 11;
 const PUSH = 9000; // pointer repulsion at the pointer's centre
 const MAX_DT = 0.05;
 
-// alphaMask: one byte per pixel (w*h, row-major). Returns grid points where alpha > 128.
+// alphaMask: 1 byte per pixel (w*h). Grid points where alpha > 128.
 export function sampleText(alphaMask, w, h, step) {
   const s = Math.max(1, Math.floor(step) || 1);
   const pts = [];
@@ -16,8 +16,7 @@ export function sampleText(alphaMask, w, h, step) {
   }
   return pts;
 }
-
-// Spring to home, repel inside pointer.r. Mutates and returns p.
+// spring to home, repel inside pointer.r; mutates and returns p
 export function stepParticle(p, pointer, dt) {
   const t = Math.min(dt, MAX_DT);
   let ax = (p.hx - p.x) * SPRING - p.vx * DAMP;
@@ -26,9 +25,8 @@ export function stepParticle(p, pointer, dt) {
     const dx = p.x - pointer.x;
     const dy = p.y - pointer.y;
     const d = Math.hypot(dx, dy);
-    if (d < pointer.r) {
+    if (d < pointer.r) { // d ~ 0 has no direction: push along +x
       const f = (1 - d / pointer.r) ** 2 * PUSH;
-      // dead centre has no direction: push along +x
       const nx = d > 1e-6 ? dx / d : 1;
       const ny = d > 1e-6 ? dy / d : 0;
       ax += nx * f;
