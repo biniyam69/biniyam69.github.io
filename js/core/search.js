@@ -5,6 +5,7 @@ export function fold(s) {
     .normalize('NFD')
     .replace(/\p{M}/gu, '')
     .toLowerCase()
+    .replace(/['’]/g, '') // l'a -> la, don't -> dont
     .replace(/[^\p{L}\p{N}]+/gu, ' ')
     .trim();
 }

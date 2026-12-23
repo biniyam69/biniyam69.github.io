@@ -230,3 +230,19 @@ test('buildIndex tolerates missing lists and works on real content', () => {
   const proj = search(real_, real.projects[0].title);
   assert.ok(proj.some((g) => g.world === 'lab' && g.items.some((i) => i.id === real.projects[0].id)));
 });
+
+test('apostrophes join words: l\'a folds to "la", so "elle la" matches by the word, not a substring of "ella"', () => {
+  const track = (id, title) => ({ id, title, artist: 'X', category: 'Ambient', searchUrl: 'https://x.test/', annotation: null, story: null });
+  // decoy comes first in content order and only matches "la" as a substring of "ella"
+  const i = buildIndex({ music: [track('decoy', 'Ella, elle'), track('real', "Ella, elle l'a")] });
+  assert.deepEqual(flat(search(i, 'elle la')), ['real', 'decoy']);
+  assert.deepEqual(flat(search(i, "elle l'a")), ['real', 'decoy']);
+});
+
+test('apostrophe titles are found by the apostrophe-less query (straight and curly)', () => {
+  const track = (id, title) => ({ id, title, artist: 'X', category: 'Ambient', searchUrl: 'https://x.test/', annotation: null, story: null });
+  const i = buildIndex({ music: [track('dont', "Don't Stop"), track('curly', 'Don’t Look Back'), track('other', 'Donut Stop')] });
+  assert.deepEqual(flat(search(i, 'dont')).sort(), ['curly', 'dont']);
+  assert.deepEqual(flat(search(i, 'dont stop')), ['dont']);
+  assert.deepEqual(flat(search(i, "don't stop")), ['dont']);
+});
