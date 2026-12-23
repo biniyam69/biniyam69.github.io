@@ -125,7 +125,8 @@ export function createPlayer({ dock, prefs }) {
     return typeof input === 'string' ? tracks.find((t) => t.id === input) : input;
   }
 
-  function play(input) {
+  // only a tap (gesture) turns sound on; auto-advance leaves the mute alone
+  function play(input, gesture) {
     const track = find(input);
     if (!track) return;
     if (failed && failed.id === track.id) return void window.open(href(track), '_blank', 'noopener');
@@ -139,7 +140,7 @@ export function createPlayer({ dock, prefs }) {
       setState('idle');
       return;
     }
-    setSound(true); // tapping play is the opt-in
+    if (gesture) setSound(true);
     setState('loading');
     ensurePlayer().then((p) => {
       if (cur !== track) return;
@@ -152,26 +153,27 @@ export function createPlayer({ dock, prefs }) {
     });
   }
 
-  function next() {
+  function next(gesture) {
     const playable = tracks.filter((t) => t.youtubeId);
     const pool = playable.length ? playable : tracks;
     if (!pool.length) return;
-    play(pool[(pool.indexOf(cur) + 1) % pool.length]);
+    play(pool[(pool.indexOf(cur) + 1) % pool.length], gesture);
   }
 
-  function toggle() {
+  function toggle(gesture) {
     if (!cur) {
       const first = tracks.find((t) => t.youtubeId) || tracks[0];
-      if (first) play(first);
+      if (first) play(first, gesture);
       return;
     }
     if (state === 'playing' || state === 'loading') {
       if (yt && typeof yt.pauseVideo === 'function') yt.pauseVideo();
     } else if (cur.youtubeId && yt && state === 'paused') {
+      if (gesture) setSound(true);
       setState('loading'); // the video must be visible before it plays
       yt.playVideo();
     } else {
-      play(cur);
+      play(cur, gesture);
     }
   }
 
@@ -206,12 +208,12 @@ export function createPlayer({ dock, prefs }) {
   }
 
   ui.disc.addEventListener('click', () => toggleList());
-  ui.toggleBtn.addEventListener('click', toggle);
-  ui.nextBtn.addEventListener('click', () => (cur ? next() : toggle()));
+  ui.toggleBtn.addEventListener('click', () => toggle(true));
+  ui.nextBtn.addEventListener('click', () => (cur ? next(true) : toggle(true)));
   ui.list.addEventListener('click', (e) => {
     const b = e.target.closest('button');
     if (!b) return;
-    play(b.dataset.id);
+    play(b.dataset.id, true);
     toggleList(false);
     ui.toggleBtn.focus();
   });

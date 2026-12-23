@@ -253,10 +253,10 @@ export async function mount(root, ctx) {
   panelLi.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.stopPropagation(); closeNotes(true); } });
 
   /* ---------- player: sleeves show what the shell player is doing ---------- */
-  function tap(t) {
+  function tap(t) { // always a click, so it may turn sound on
     const cur = player.current();
-    if (cur && cur.id === t.id && player.state() !== 'idle') player.toggle();
-    else player.play(t);
+    if (cur && cur.id === t.id && player.state() !== 'idle') player.toggle(true);
+    else player.play(t, true);
     openNotes(t.id);
   }
   function paintPlayer() {

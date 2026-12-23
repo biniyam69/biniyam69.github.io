@@ -1,5 +1,5 @@
 // The playground: a sticker board of loud, dumb toys. One shared rAF drives the visualizer and the letters.
-// No AudioContext until the first key press (a user gesture); it is closed on unmount.
+// No AudioContext until a key press while sound is on (the sound button is the opt-in); it is closed on unmount.
 import { initGame } from '../game/game.js';
 import { createSynth } from './playground/synth.js';
 
@@ -166,18 +166,19 @@ export async function mount(root, ctx) {
   const held = new Set();
   const noteMsg = (text) => { soundNote.textContent = text; };
   const sound = () => ctx.player.sound();
+  const OFF_NOTE = 'sound is off — turn it on up top';
   function syncMute() {
+    if (sound() && soundNote.textContent === OFF_NOTE) noteMsg('');
     if (!synth) return;
     synth.setMuted(!sound());
-    if (!sound()) synth.allOff(); else noteMsg('');
+    if (!sound()) synth.allOff();
   }
   function ensureAudio() {
     if (synth) return true;
     const AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) { noteMsg('no webaudio in this browser. sorry.'); return false; }
-    ac = new AC(); // created by the first key press only: that press is the user gesture
+    ac = new AC(); // created by a key press while sound is on: that press is the user gesture
     synth = createSynth(ac);
-    if (!sound()) { ctx.player.setSound(true); noteMsg('sound on. the mute button is up top.'); }
     return true;
   }
   const offSound = ctx.player.on('change', syncMute);
@@ -186,9 +187,10 @@ export async function mount(root, ctx) {
     else kick();
   }
   function noteOn(n) {
-    if (held.has(n) || !ensureAudio()) return;
+    if (held.has(n)) return;
+    if (!sound()) { noteMsg(OFF_NOTE); return; } // never flip the global sound pref from here
+    if (!ensureAudio()) return;
     if (ac.state === 'suspended') ac.resume();
-    if (!sound()) noteMsg('muted. the sound button up top brings me back.');
     held.add(n);
     synth.press(n);
     kb.children[n + 9].classList.add('on');
