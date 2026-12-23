@@ -1,12 +1,103 @@
 # biniyam69.github.io
 
-my corner of the internet. zero dependencies, all vibes.
+my corner of the internet. one page that you walk through, with a few "worlds" you can step into.
 
-- `index.html` — the persistent shell (top bar, map, search, music player) plus social/meta tags.
-- `js/app.js` — router + world mounting; `js/shell/` — map, search, player, warp transition.
-- `js/worlds/<id>.js` + `css/worlds/<id>.css` — one lazy-loaded module per world (`soon.js` covers unfinished ones).
-- `css/base.css` — colors live at the top (`--lime`, `--blue`).
-- `js/game/` — "ship it", the arcade mini-game.
+it's a static site. no build step, no dependencies, no framework. plain html, css and es modules, served straight off github pages. worlds are lazy-loaded, so the first load stays small.
 
-run locally: `python -m http.server` then open http://localhost:8000
-run tests: `node --test tests/`
+## what's where
+
+```
+index.html            the persistent shell (top bar, map, search, music player) + meta tags
+css/base.css          shared styles. colors live at the top (--lime, --blue)
+css/worlds/<id>.css   one stylesheet per world, loaded when you enter it
+js/app.js             router + world mounting, global keys
+js/core/              content loader + validators, router, prefs, search index
+js/shell/             the stuff that never unmounts: map, search, player, warp transition, overlay
+js/worlds/<id>.js     one lazy module per world (entrance, archive, lab, playground, secret)
+js/worlds/<id>/       helpers that only that world uses
+js/worlds/soon.js     stand-in for worlds that aren't built yet (origins, mind)
+js/game/              "ship it", the arcade game inside the playground
+js/lib/               tiny shared helpers
+content/*.json        everything you edit: music, projects, books, films, essays
+tests/                node tests
+scripts/budget.mjs    size budget check
+docs/                 specs, plans, and owner-questions.md
+```
+
+routes are hash routes (`#/lab`, `#/archive`, ...) so they work on github pages without a server.
+
+## run it locally
+
+any static server works.
+
+```
+python -m http.server
+```
+
+or `npx serve`. then open http://localhost:8000 (`npx serve` prints its own port, use that one).
+
+## checks
+
+```
+npm test
+npm run budget
+```
+
+`npm test` runs the node test suite. it also validates the real files in `content/`, so a typo in a json file shows up here instead of on the live site.
+
+`npm run budget` adds up the bytes. a cold load of `#/` (shell + entrance) has to stay under 80,000 B, and each world has to stay under 40,960 B. it also fails if one world statically imports another. lazy `import()` calls don't count toward the cold load.
+
+## adding content
+
+all of it is json in `content/`. the rules live in `js/core/content.js` (the validators), so if this page and that file ever disagree, the file wins. every entry needs a unique `id` in its file. unknown keys are rejected.
+
+### a track (content/music.json)
+
+required: `id`, `title`, `artist`, `category`, `searchUrl`, `annotation`, `story`.
+optional: `featuring`, `year`, `language`, `country`, `youtubeId`.
+
+- `category` is one of: Classical, Electronic, Synth-pop, Ethiopian music, Soundtracks, Ambient, Experimental, Personal discoveries.
+- `searchUrl` is an http(s) link, usually a youtube search for the song. it's the fallback.
+- `annotation` and `story` are strings, or `null` if you've got nothing to say yet. they can't be left out.
+- `year` is a whole number like `1988`.
+
+getting a `youtubeId`:
+
+1. find the video. the id is the 11 characters after `v=` in the url.
+2. check it exists with oEmbed: `https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=ID&format=json` (swap in the id). you should get json back, not an error.
+3. make sure the video allows embedding. oEmbed can still answer for videos that block embeds, so open the video's share > embed option or try it in the player. if it won't embed, leave `youtubeId` out and the track opens `searchUrl` in a new tab instead of playing in the site.
+
+### a project (content/projects.json)
+
+required: `id`, `title`, `tier`, `status`, `year`, `gist`, `tags`, `repo`.
+optional: `concept`, `link`.
+
+- `tier`: `main` (gets a full case file) or `catalog`.
+- `status`: `idea`, `prototype` or `shipped`.
+- `repo`: `public`, `private` or `none`.
+- `link` is only allowed when `repo` is `public`, and it has to be an http(s) url. anything else, leave it out.
+- `tags` is an array of strings. `year` is a whole number.
+- `concept` picks a drawn illustration for the case file: `forj`, `blk`, `mindbridge` or `deepframe`. new concepts need a drawing in `js/worlds/lab/concepts.js`, so skip it unless one exists.
+
+### a book or film (content/books.json, content/films.json)
+
+both only strictly need `id` and `title`.
+
+- book: `author`, `year`, `status` (`want`, `reading` or `read`), `note`.
+- film: `director`, `year`, `status` (`want` or `watched`), `note`.
+
+### essays (content/essays.json)
+
+`id`, `title`, `status` (`draft` or `public`) and `body` (markdown-lite string) are required. `date` is `YYYY-MM-DD`, `tags` is an array of strings, both optional.
+
+### after you edit
+
+run `npm test`. the validators catch missing fields, bad enums and duplicate ids before anything goes live. if you added a lot to a world, run `npm run budget` too.
+
+## open questions
+
+stuff i couldn't know without you (stories, years, photos, what goes on the shelves) is in `docs/owner-questions.md`. every placeholder on the site points back to one of those.
+
+## releasing
+
+build on a branch, check it locally, then merge to `main`. github pages serves `main` from the repo root, so merging is what puts it live. don't push half-finished work straight to `main`.
