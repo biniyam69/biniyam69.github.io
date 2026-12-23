@@ -64,7 +64,10 @@ h1:focus { outline: none; }
 .skip:focus { top: 12px; }
 
 /* ---------- world mount ---------- */
-#world { min-height: 100vh; min-height: 100svh; padding-top: var(--bar-h); }
+#world { min-height: 100vh; min-height: 100svh; padding: var(--bar-h) 0 calc(var(--ds, 0px) + var(--dl, 0px)); }
+/* the playing dock is ~284px tall: let each world's end scroll clear of it */
+body:has(.player[data-state="playing"], .player[data-state="loading"]) { --ds: 204px; }
+body:has(.player-list:not([hidden])) { --dl: 40vh; }
 .boot { font-family: var(--mono); color: var(--ink-2); text-align: center; padding: 30vh 20px 0; }
 
 /* shared buttons (worlds can reuse) */
