@@ -6,6 +6,15 @@ Every placeholder in the site points back to one of these. Answer what you want 
 - [ ] Nin Deema: what's the recording context (year, album, story)? It isn't written from memory on purpose, so it needs your source or your own words.
 - [ ] Nin Deema: the YouTube upload I found is a fan upload ("Ali Birra   Nin deema (Oromo Music)"), not an official one. Is that the version you mean, or do you have a better link?
 - [ ] Nuit de folie: the official clip (Début de Soirée channel) refuses embedding, so the site plays the INA archive upload ("Début de soirée "Nuit de folie" | Archive INA", INA Chansons). Is that fine, or do you have a version you prefer?
+- [ ] "This Is Why" by Sara Gray: I couldn't find a song with that title and artist, so it isn't on the shelf. Who is the artist, or do you have a link?
+- [ ] Yarab (Malouma): every full upload I found (Topic, Mr Bongo, fan uploads) refuses embedding, and the only one that plays is a 76-second Shorts clip. It has no player id, so the site shows a YouTube search link. Do you have an embeddable link?
+- [ ] Odysseus (Ludwig Göransson): the official Topic upload and the other full-length uploads refuse embedding, so it shows a YouTube search link. Do you have an embeddable link?
+- [ ] Cuban Links (bashfortheworld): the official video and the other uploads I found refuse embedding, so it shows a YouTube search link. Do you have an embeddable link?
+- [ ] Dream of Arrakis: the official WaterTower upload refuses embedding, so the site plays a fan upload ("Hans Zimmer - Dream of Arrakis", The Original SoundTrack channel, same 3:09 length). Is that fine, or do you have a version you prefer?
+- [ ] No Flockin: the official uploads refuse embedding, so the site plays a lyric video ("Kodak Black - No Flockin' (Lyric Video)", Treble & Bass channel, 2:46). Is that fine, or do you have a version you prefer?
+- [ ] Fade Your Heart: the official VEVO upload refuses embedding, so the site plays a lyric video ("Joy Crookes - Fade Your Heart (Lyrics)", Mr.Radio channel). Is that fine, or do you have a version you prefer?
+- [ ] Angel: every studio upload I found refuses embedding, so the theme plays a live version ("Massive Attack - Angel (Live @ Glastonbury 08)", Massive Attack Bristol channel, 7:12). The 107.3 bpm beat is for the studio version, so the beat sync may drift on this one. Do you have an embeddable studio link?
+- [ ] Angel beat offset is 0 for now. You tune it later with the console helper.
 - [ ] Voyage, Voyage: what's your story with it? (`story` is empty.)
 - [ ] Nuit de folie: what's your story with it? (`story` is empty.)
 - [ ] Ella, elle l'a: what's your story with it? (`story` is empty.)

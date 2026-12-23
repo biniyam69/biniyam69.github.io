@@ -8,6 +8,7 @@ export const REPOS = ['public', 'private', 'none'];
 export const MUSIC_CATEGORIES = [
   'Classical', 'Electronic', 'Synth-pop', 'Ethiopian music',
   'Soundtracks', 'Ambient', 'Experimental', 'Personal discoveries',
+  'Hip-hop', 'R&B & soul', 'African music',
 ];
 export const BOOK_STATUSES = ['want', 'reading', 'read'];
 export const FILM_STATUSES = ['want', 'watched'];
@@ -64,7 +65,7 @@ function checkTags(errors, e, { required = false } = {}) {
 const PROJECT_KEYS = ['id', 'title', 'tier', 'status', 'year', 'gist', 'tags', 'concept', 'repo', 'link'];
 const TRACK_KEYS = [
   'id', 'title', 'artist', 'featuring', 'category', 'year', 'language', 'country',
-  'youtubeId', 'searchUrl', 'annotation', 'story',
+  'youtubeId', 'searchUrl', 'annotation', 'story', 'theme', 'beat',
 ];
 const BOOK_KEYS = ['id', 'title', 'author', 'year', 'status', 'note'];
 const FILM_KEYS = ['id', 'title', 'director', 'year', 'status', 'note'];
@@ -87,6 +88,8 @@ export function validateProject(p) {
   return errors;
 }
 
+const inRange = (v, lo, hi) => typeof v === 'number' && v >= lo && v <= hi;
+
 export function validateTrack(t) {
   const { errors, ok } = base(t, TRACK_KEYS);
   if (!ok) return errors;
@@ -103,6 +106,12 @@ export function validateTrack(t) {
   for (const key of ['annotation', 'story']) {
     if (t[key] === undefined) errors.push(`${key} is required (string or null)`);
     else if (t[key] !== null && typeof t[key] !== 'string') errors.push(`${key} must be a string or null`);
+  }
+  if (t.theme !== undefined && t.theme !== true) errors.push('theme must be true when present');
+  const b = t.beat;
+  if (b !== undefined && !(isObj(b) && Object.keys(b).every((k) => k === 'bpm' || k === 'offset')
+    && inRange(b.bpm, 40, 220) && inRange(b.offset, 0, 1e9))) {
+    errors.push('beat must be { bpm: 40 to 220, offset: seconds, 0 or more } and nothing else');
   }
   return errors;
 }
@@ -178,6 +187,7 @@ async function loadFile(fetchFn, base, key, validate) {
     if (seen.has(entry.id)) throw new ContentError(file, `duplicate id "${entry.id}"`);
     seen.add(entry.id);
   }
+  if (key === 'music' && data.filter((t) => t.theme).length > 1) throw new ContentError(file, 'at most one track may have theme: true');
   return data;
 }
 

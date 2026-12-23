@@ -41,5 +41,77 @@
     "searchUrl": "https://www.youtube.com/results?search_query=Ali+Birraa+Magi+Harun+Nin+Deema",
     "annotation": null,
     "story": null
+  },
+  {
+    "id": "yarab",
+    "title": "Yarab",
+    "artist": "Malouma",
+    "category": "African music",
+    "searchUrl": "https://www.youtube.com/results?search_query=Malouma+Yarab",
+    "annotation": null,
+    "story": null
+  },
+  {
+    "id": "dream-of-arrakis",
+    "title": "Dream of Arrakis",
+    "artist": "Hans Zimmer",
+    "category": "Soundtracks",
+    "youtubeId": "HjrrFeLph4o",
+    "searchUrl": "https://www.youtube.com/results?search_query=Hans+Zimmer+Dream+of+Arrakis",
+    "annotation": null,
+    "story": null
+  },
+  {
+    "id": "odysseus",
+    "title": "Odysseus",
+    "artist": "Ludwig Göransson",
+    "category": "Soundtracks",
+    "searchUrl": "https://www.youtube.com/results?search_query=Ludwig+G%C3%B6ransson+Odysseus",
+    "annotation": null,
+    "story": null
+  },
+  {
+    "id": "cuban-links",
+    "title": "Cuban Links",
+    "artist": "bashfortheworld",
+    "category": "Hip-hop",
+    "searchUrl": "https://www.youtube.com/results?search_query=bashfortheworld+Cuban+Links",
+    "annotation": null,
+    "story": null
+  },
+  {
+    "id": "no-flockin",
+    "title": "No Flockin",
+    "artist": "Kodak Black",
+    "category": "Hip-hop",
+    "youtubeId": "Ll3Krgd1hZA",
+    "searchUrl": "https://www.youtube.com/results?search_query=Kodak+Black+No+Flockin",
+    "annotation": null,
+    "story": null
+  },
+  {
+    "id": "fade-your-heart",
+    "title": "Fade Your Heart",
+    "artist": "Joy Crookes",
+    "category": "R&B & soul",
+    "youtubeId": "5MQIBaL7JOY",
+    "searchUrl": "https://www.youtube.com/results?search_query=Joy+Crookes+Fade+Your+Heart",
+    "annotation": null,
+    "story": null
+  },
+  {
+    "id": "angel",
+    "title": "Angel",
+    "artist": "Massive Attack",
+    "category": "Electronic",
+    "youtubeId": "TzW6ZsH2JUE",
+    "searchUrl": "https://www.youtube.com/results?search_query=Massive+Attack+Angel",
+    "annotation": null,
+    "story": null,
+    "theme": true,
+    "beat": {
+      "bpm": 107.3,
+      "offset": 0
+    }
   }
 ]

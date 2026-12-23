@@ -94,6 +94,34 @@ test('track: youtubeId must look like a real 11-char id when present', () => {
   assert.ok(validateTrack({ ...goodTrack, youtubeId: 'short' }).some((e) => /youtubeId/.test(e)));
 });
 
+test('track: the three new categories are accepted', () => {
+  for (const category of ['Hip-hop', 'R&B & soul', 'African music']) {
+    assert.deepEqual(validateTrack({ ...goodTrack, category }), [], category);
+  }
+});
+
+test('track: theme must be true when present', () => {
+  assert.deepEqual(validateTrack({ ...goodTrack, theme: true }), []);
+  for (const bad of [false, 'true', 1, null]) {
+    assert.ok(validateTrack({ ...goodTrack, theme: bad }).some((e) => /theme/.test(e)), String(bad));
+  }
+});
+
+test('track: beat needs bpm 40-220 and offset >= 0, and nothing else', () => {
+  assert.deepEqual(validateTrack({ ...goodTrack, beat: { bpm: 107.3, offset: 0 } }), []);
+  assert.deepEqual(validateTrack({ ...goodTrack, beat: { bpm: 40, offset: 12.5 } }), []);
+  assert.deepEqual(validateTrack({ ...goodTrack, beat: { bpm: 220, offset: 0 } }), []);
+  const bad = [
+    { bpm: 39.9, offset: 0 }, { bpm: 220.1, offset: 0 }, { bpm: '107', offset: 0 },
+    { bpm: NaN, offset: 0 }, { bpm: Infinity, offset: 0 }, { offset: 0 },
+    { bpm: 107.3, offset: -0.1 }, { bpm: 107.3, offset: '0' }, { bpm: 107.3, offset: NaN },
+    { bpm: 107.3 }, { bpm: 107.3, offset: 0, swing: 1 }, {}, null, [], 107.3, 'x',
+  ];
+  for (const beat of bad) {
+    assert.ok(validateTrack({ ...goodTrack, beat }).some((e) => /beat/.test(e)), JSON.stringify(beat));
+  }
+});
+
 test('book/film: reject bad status enum', () => {
   assert.ok(validateBook({ id: 'b', title: 'B', status: 'burned' }).some((e) => /status/.test(e)));
   assert.ok(validateFilm({ id: 'f', title: 'F', status: 'burned' }).some((e) => /status/.test(e)));
@@ -197,8 +225,8 @@ test('books, films and essays start empty', () => {
   assert.deepEqual(real.essays, []);
 });
 
-test('music: four starter tracks, searchUrl always set, annotation/story null', () => {
-  assert.equal(real.music.length, 4);
+test('music: eleven tracks, searchUrl always set, annotation/story null', () => {
+  assert.equal(real.music.length, 11);
   for (const t of real.music) {
     assert.match(t.searchUrl, /^https:\/\/www\.youtube\.com\/results\?search_query=/, t.id);
     assert.equal(t.annotation, null, t.id);
@@ -207,6 +235,37 @@ test('music: four starter tracks, searchUrl always set, annotation/story null', 
   const nin = real.music.find((t) => t.id === 'nin-deema');
   assert.equal(nin.category, 'Ethiopian music');
   assert.equal(nin.featuring, 'Magi Harun');
+});
+
+test('music: at most one track is the theme, and it is Angel with a 107.3 bpm beat', () => {
+  const themed = real.music.filter((t) => t.theme === true);
+  assert.equal(themed.length, 1);
+  const angel = themed[0];
+  assert.equal(angel.id, 'angel');
+  assert.equal(angel.title, 'Angel');
+  assert.equal(angel.artist, 'Massive Attack');
+  assert.equal(angel.category, 'Electronic');
+  assert.equal(angel.beat.bpm, 107.3);
+  assert.match(angel.youtubeId, /^[A-Za-z0-9_-]{11}$/);
+});
+
+test('music: the seven added tracks exist in their categories', () => {
+  const want = {
+    yarab: 'African music', 'dream-of-arrakis': 'Soundtracks', odysseus: 'Soundtracks',
+    'cuban-links': 'Hip-hop', 'no-flockin': 'Hip-hop', 'fade-your-heart': 'R&B & soul', angel: 'Electronic',
+  };
+  for (const [id, category] of Object.entries(want)) {
+    const t = real.music.find((x) => x.id === id);
+    assert.ok(t, id);
+    assert.equal(t.category, category, id);
+  }
+  assert.ok(!real.music.some((t) => /this is why/i.test(t.title)), 'This Is Why is not added');
+});
+
+test('loadContent rejects a music file with two theme tracks', async () => {
+  const two = [real.music[0], real.music[1]].map((t) => ({ ...t, theme: true }));
+  const f = fakeFetch({ 'music.json': { ok: true, status: 200, json: async () => two } });
+  await assert.rejects(loadContent(f, 'content/'), (err) => err instanceof ContentError && err.file === 'music.json' && /at most one.*theme/.test(err.message));
 });
 
 // ---- loadContent ----
@@ -268,5 +327,5 @@ test('a failed load is not cached', async () => {
   await assert.rejects(loadContent(f, 'content/'));
   fail = false;
   const c = await loadContent(f, 'content/');
-  assert.equal(c.music.length, 4);
+  assert.equal(c.music.length, 11);
 });

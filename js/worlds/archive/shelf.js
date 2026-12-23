@@ -50,6 +50,9 @@ export const PALETTES = {
   'Ambient': { bg: '#1d4350', a: '#bfe3d6', b: '#D4FF3A', c: '#3D7BFF', band: '#0f2630', ink: '#dff1ea' },
   'Experimental': { bg: '#D4FF3A', a: '#1c130d', b: '#3D7BFF', c: '#efe3c8', band: '#1c130d', ink: '#D4FF3A' },
   'Personal discoveries': { bg: '#efe3c8', a: '#b5472a', b: '#3D7BFF', c: '#1c130d', band: '#1c130d', ink: '#efe3c8' },
+  'Hip-hop': { bg: '#1c130d', a: '#D4FF3A', b: '#e3b23c', c: '#efe3c8', band: '#D4FF3A', ink: '#1c130d' },
+  'R&B & soul': { bg: '#5a2a1c', a: '#e3b23c', b: '#efe3c8', c: '#3D7BFF', band: '#efe3c8', ink: '#2a140c' },
+  'African music': { bg: '#b5472a', a: '#e3b23c', b: '#1f4a35', c: '#f1e4c3', band: '#1f4a35', ink: '#f1e4c3' },
 };
 const FALLBACK = { bg: '#4a3220', a: '#efe3c8', b: '#D4FF3A', c: '#8a6a43', band: '#efe3c8', ink: '#1c130d' };
 export const paletteFor = (category) => PALETTES[category] || FALLBACK;
