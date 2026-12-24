@@ -56,7 +56,7 @@ all of it is json in `content/`. the rules live in `js/core/content.js` (the val
 required: `id`, `title`, `artist`, `category`, `searchUrl`, `annotation`, `story`.
 optional: `featuring`, `year`, `language`, `country`, `youtubeId`, `theme`, `beat`.
 
-- `category` is one of: Classical, Electronic, Synth-pop, Ethiopian music, Soundtracks, Ambient, Experimental, Personal discoveries.
+- `category` is one of: Classical, Electronic, Synth-pop, Hip-hop, R&B & soul, African music, Ethiopian music, Soundtracks, Ambient, Experimental, Personal discoveries.
 - `searchUrl` is an http(s) link, usually a youtube search for the song. it's the fallback.
 - `annotation` and `story` are strings, or `null` if you've got nothing to say yet. they can't be left out.
 - `year` is a whole number like `1988`.

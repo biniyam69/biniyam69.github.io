@@ -50,9 +50,10 @@ const GESTURES = ['pointerup', 'keyup'];
 function firstGesture(e) {
   if (e.key === 'Escape') return;
   for (const t of GESTURES) removeEventListener(t, firstGesture, true);
-  import('./shell/theme.js').then((m) => m.start(player, prefs, getContent)).catch((err) => console.error(err));
+  import('./shell/theme.js').then((m) => m.start(player, prefs, getContent)).catch((err) => { console.error(err); arm(); });
 }
-for (const t of GESTURES) addEventListener(t, firstGesture, true);
+const arm = () => GESTURES.forEach((t) => addEventListener(t, firstGesture, true));
+arm();
 
 const map = createMap({
   dialog: $('#map'), nav: $('#map-nodes'), trigger: $('#btn-map'), calm: $('#btn-calm'), prefs,

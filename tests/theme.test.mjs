@@ -1,6 +1,6 @@
 import { test, mock, beforeEach, afterEach } from 'node:test';
 import assert from 'node:assert/strict';
-import { shouldAutoStart, endedAction, start, SETTLE_MS } from '../js/shell/theme.js';
+import { shouldAutoStart, endedAction, needsCue, start, SETTLE_MS, CUE_MS } from '../js/shell/theme.js';
 import { createPrefs } from '../js/core/prefs.js';
 
 const ANGEL = { id: 'angel', title: 'Angel', youtubeId: 'TzW6ZsH2JUE', theme: true, beat: { bpm: 107.3, offset: 0 } };
@@ -157,4 +157,62 @@ test('start: with no theme track it changes nothing', async () => {
   await done;
   assert.deepEqual(player.plays, []);
   assert.equal(player.ended, null, 'ENDED keeps the old next()');
+});
+
+/* ---------- "tap to play" cue: autoplay blocked, the dock sits in `loading` ---------- */
+
+test('needsCue: only while the theme we auto-started is still loading', () => {
+  assert.equal(needsCue({ state: 'loading', current: ANGEL, theme: ANGEL }), true);
+  for (const state of ['idle', 'playing', 'paused']) {
+    assert.equal(needsCue({ state, current: ANGEL, theme: ANGEL }), false, state);
+  }
+  assert.equal(needsCue({ state: 'loading', current: OTHER, theme: ANGEL }), false, 'a track the visitor picked');
+  assert.equal(needsCue({ state: 'loading', current: ANGEL, theme: null }), false);
+});
+
+async function autoStart(cue) {
+  const prefs = createPrefs(null);
+  const player = fakePlayer();
+  const done = start(player, prefs, content(), cue);
+  await settle();
+  mock.timers.tick(SETTLE_MS);
+  mock.timers.tick(0);
+  await done;
+  assert.deepEqual(player.plays, [['angel', true]]);
+  return player;
+}
+
+test('start: still loading 3 s after the auto-start shows the cue once', async () => {
+  const shown = [];
+  const player = await autoStart((p, t) => shown.push([p, t.id]));
+  assert.equal(CUE_MS, 3000);
+  mock.timers.tick(CUE_MS - 1);
+  assert.deepEqual(shown, [], 'not before 3 s');
+  mock.timers.tick(1);
+  assert.deepEqual(shown, [[player, 'angel']]);
+  mock.timers.tick(10000);
+  assert.equal(shown.length, 1, 'once');
+});
+
+test('start: no cue when playback began within 3 s', async () => {
+  const shown = [];
+  const player = await autoStart((p) => shown.push(p));
+  player.st = 'playing';
+  mock.timers.tick(CUE_MS + 1);
+  assert.deepEqual(shown, []);
+});
+
+test('start: no cue when the visitor is muted, so the theme never started', async () => {
+  const shown = [];
+  const prefs = createPrefs(null);
+  prefs.set('muted', true);
+  const player = fakePlayer();
+  const done = start(player, prefs, content(), (p) => shown.push(p));
+  await settle();
+  mock.timers.tick(SETTLE_MS);
+  mock.timers.tick(0);
+  await done;
+  mock.timers.tick(CUE_MS * 2);
+  assert.deepEqual(player.plays, []);
+  assert.deepEqual(shown, []);
 });

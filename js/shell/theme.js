@@ -9,6 +9,24 @@ export const SETTLE_MS = 300;
 export const shouldAutoStart = ({ theme, muted, state, current }) =>
   Boolean(theme) && !muted && state === 'idle' && !current;
 
+// iOS/Safari can refuse unmuted autoplay after the lazy import chain: the dock then sits in
+// `loading` with no sound. After CUE_MS of that, offer a tap, which is a fresh gesture.
+export const CUE_MS = 3000;
+export const needsCue = ({ state, current, theme }) => Boolean(theme) && state === 'loading' && current === theme;
+
+function showCue(player) {
+  const bar = typeof document !== 'undefined' && document.querySelector('#player .player-bar');
+  if (!bar) return;
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.textContent = 'tap to play';
+  b.style.cssText = 'display:block;width:100%;padding:8px 14px 0;border:0;background:none;color:var(--lime);'
+    + 'font:700 13px/1.4 var(--mono);text-align:left;cursor:pointer';
+  const off = player.on('change', (d) => { if (d.state !== 'loading') { b.remove(); off(); } });
+  b.addEventListener('click', () => { b.remove(); off(); player.play(player.current(), true); });
+  bar.before(b);
+}
+
 export const endedAction = ({ theme, muted }) => (theme && !muted ? 'theme' : 'next');
 
 function settled() {
@@ -31,7 +49,7 @@ function wakePulse(player) {
   }
 }
 
-export async function start(player, prefs, getContent) {
+export async function start(player, prefs, getContent, cue = showCue) {
   const tapDone = settled();
   const { music } = await getContent();
   const theme = music.find((t) => t.theme && t.youtubeId) || null;
@@ -50,5 +68,7 @@ export async function start(player, prefs, getContent) {
   if (!theme) return;
   player.onEnded(() => (endedAction(view()) === 'theme' ? player.play(theme) : player.next()));
   await tapDone;
-  if (shouldAutoStart(view())) player.play(theme, true);
+  if (!shouldAutoStart(view())) return;
+  player.play(theme, true);
+  setTimeout(() => { if (needsCue(view())) cue(player, theme); }, CUE_MS);
 }
