@@ -45,10 +45,10 @@ soundBtn.addEventListener('click', () => player.setSound(!player.sound()));
 player.on('change', paintSound);
 paintSound();
 
-// first tap or key (not Esc) loads the angel theme; on release, so the tap's own click lands first
+// first tap, Enter, Space or letter (no Tab, Esc, arrows) loads the angel theme, on release
 const GESTURES = ['pointerup', 'keyup'];
 function firstGesture(e) {
-  if (e.key === 'Escape') return;
+  if (e.key && e.key.length > 1 && e.key !== 'Enter') return;
   for (const t of GESTURES) removeEventListener(t, firstGesture, true);
   import('./shell/theme.js').then((m) => m.start(player, prefs, getContent)).catch((err) => { console.error(err); arm(); });
 }
@@ -59,7 +59,7 @@ const map = createMap({
   dialog: $('#map'), nav: $('#map-nodes'), trigger: $('#btn-map'), calm: $('#btn-calm'), prefs,
   onMotionChange: syncMotion,
 });
-// search loads on first use: it stays out of the cold-load budget
+// search loads on first use, off the cold-load budget
 let searchUi = null;
 let searchLoad = null;
 let index = null;
@@ -114,7 +114,6 @@ function applyMeta(world) {
 
 function loadCss(name) {
   const href = `css/worlds/${name}.css`;
-  // bare class names: only the current world's sheet stays live
   for (const l of document.querySelectorAll('link[data-world]')) l.disabled = l.dataset.world !== name;
   if (document.querySelector(`link[data-world="${name}"]`)) return Promise.resolve();
   return new Promise((resolve) => {
@@ -122,7 +121,7 @@ function loadCss(name) {
     link.rel = 'stylesheet';
     link.href = href;
     link.dataset.world = name;
-    const done = () => resolve(); // a missing stylesheet should not block the world
+    const done = () => resolve(); // a missing sheet must not block the world
     link.onload = done;
     link.onerror = done;
     setTimeout(done, 4000);

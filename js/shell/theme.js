@@ -27,7 +27,17 @@ function showCue(player) {
   bar.before(b);
 }
 
-export const endedAction = ({ theme, muted }) => (theme && !muted ? 'theme' : 'next');
+// failed: the theme errored once (embed refused, region block); never loop on it again
+export const endedAction = ({ theme, muted, failed }) => (theme && !muted && !failed ? 'theme' : 'next');
+// the dock fell to idle on the theme from loading/playing (play() emits idle once while picking it)
+export const themeFailed = (d, theme, prev) => Boolean(theme) && d.track === theme && d.state === 'idle'
+  && (prev === 'loading' || prev === 'playing');
+
+export const announcement = (t) => `playing ${t.title} by ${t.artist}. the sound button turns it off.`;
+const say = (text) => {
+  const live = typeof document !== 'undefined' && document.querySelector('#announcer');
+  if (live) live.textContent = text;
+};
 
 function settled() {
   return new Promise((resolve) => {
@@ -56,7 +66,16 @@ export async function start(player, prefs, getContent, cue = showCue) {
   const view = () => ({ theme, muted: prefs.get('muted'), state: player.state(), current: player.current() });
 
   let sound = player.sound();
+  let failed = false;
+  let auto = false; // we (not the visitor) put the theme on after another track ended
+  let last = null;
   const onChange = (d) => {
+    const prev = last;
+    last = d.state;
+    if (!failed && themeFailed(d, theme, prev)) {
+      failed = true;
+      if (auto) player.next(); // the music was running; do not let it go quiet
+    }
     // sound switched on with nothing going: that is a request for music
     if (d.sound && !sound && shouldAutoStart(view())) player.play(theme, true);
     sound = d.sound;
@@ -66,9 +85,14 @@ export async function start(player, prefs, getContent, cue = showCue) {
   onChange({ track: player.current(), playing: player.state() === 'playing', sound });
 
   if (!theme) return;
-  player.onEnded(() => (endedAction(view()) === 'theme' ? player.play(theme) : player.next()));
+  player.onEnded(() => {
+    if (endedAction({ ...view(), failed }) !== 'theme') return player.next();
+    auto = true;
+    player.play(theme);
+  });
   await tapDone;
   if (!shouldAutoStart(view())) return;
   player.play(theme, true);
+  say(announcement(theme));
   setTimeout(() => { if (needsCue(view())) cue(player, theme); }, CUE_MS);
 }
