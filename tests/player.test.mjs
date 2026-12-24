@@ -156,3 +156,43 @@ test('the ready timeout is cleared once the player is ready', async () => {
   assert.equal(nodes['.player-stage'].children.length, 0);
   assert.equal(player.state(), 'loading');
 });
+
+test('time() is the youtube clock, or 0 before there is a player', async () => {
+  const { player } = setup(false);
+  assert.equal(player.time(), 0);
+  player.play('a', true);
+  await settle();
+  assert.equal(player.time(), 0, 'no clock on the fake yet');
+  made[0].getCurrentTime = () => 12.5;
+  assert.equal(player.time(), 12.5);
+  made[0].getCurrentTime = () => undefined;
+  assert.equal(player.time(), 0);
+});
+
+test('an onEnded hook replaces next() on ENDED', async () => {
+  const { player } = setup(false);
+  const seen = [];
+  player.onEnded(() => seen.push(player.current().id));
+  player.play('a');
+  await settle();
+  made[0].cfg.events.onReady();
+  await settle();
+  made[0].calls.length = 0;
+  made[0].cfg.events.onStateChange({ data: 0 });
+  await settle();
+  assert.deepEqual(seen, ['a']);
+  assert.equal(player.current().id, 'a', 'next() was not called');
+  assert.ok(!made[0].calls.some((c) => c[0] === 'load'));
+});
+
+test('sound off persists muted; sound on (button or a tap on play) clears it', async () => {
+  const { prefs, player } = setup(true);
+  player.setSound(false);
+  assert.equal(prefs.get('muted'), true);
+  player.setSound(true);
+  assert.equal(prefs.get('muted'), false);
+  player.setSound(false);
+  player.play('a', true);
+  await settle();
+  assert.equal(prefs.get('muted'), false);
+});

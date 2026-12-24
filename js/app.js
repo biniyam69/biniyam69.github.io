@@ -45,6 +45,15 @@ soundBtn.addEventListener('click', () => player.setSound(!player.sound()));
 player.on('change', paintSound);
 paintSound();
 
+// first tap or key (not Esc) loads the angel theme; on release, so the tap's own click lands first
+const GESTURES = ['pointerup', 'keyup'];
+function firstGesture(e) {
+  if (e.key === 'Escape') return;
+  for (const t of GESTURES) removeEventListener(t, firstGesture, true);
+  import('./shell/theme.js').then((m) => m.start(player, prefs, getContent)).catch((err) => console.error(err));
+}
+for (const t of GESTURES) addEventListener(t, firstGesture, true);
+
 const map = createMap({
   dialog: $('#map'), nav: $('#map-nodes'), trigger: $('#btn-map'), calm: $('#btn-calm'), prefs,
   onMotionChange: syncMotion,

@@ -82,7 +82,7 @@ function fakeStorage(initial = {}) {
 
 test('prefs defaults', () => {
   const p = createPrefs(fakeStorage());
-  assert.deepEqual(p.all(), { sound: false, motion: 'auto', lastWorld: 'entrance', shipitBest: 0 });
+  assert.deepEqual(p.all(), { sound: false, muted: false, motion: 'auto', lastWorld: 'entrance', shipitBest: 0 });
   assert.equal(p.get('sound'), false);
   assert.equal(p.get('motion'), 'auto');
 });
@@ -100,6 +100,15 @@ test('prefs persist through storage under one JSON key', () => {
   assert.equal(b.get('lastWorld'), 'entrance');
 });
 
+test('prefs: muted defaults to false and persists across visits', () => {
+  const s = fakeStorage();
+  assert.equal(createPrefs(s).get('muted'), false);
+  createPrefs(s).set('muted', true);
+  assert.equal(JSON.parse(s.raw.get('universe-prefs')).muted, true);
+  assert.equal(createPrefs(s).get('muted'), true);
+  assert.equal(createPrefs(fakeStorage({ 'universe-prefs': '{"muted":"yes"}' })).get('muted'), false, 'wrong type ignored');
+});
+
 test('prefs ignore unknown keys', () => {
   const s = fakeStorage();
   const p = createPrefs(s);
@@ -111,7 +120,7 @@ test('prefs ignore unknown keys', () => {
 
 test('prefs tolerate corrupt stored JSON', () => {
   const p = createPrefs(fakeStorage({ 'universe-prefs': '{not json' }));
-  assert.deepEqual(p.all(), { sound: false, motion: 'auto', lastWorld: 'entrance', shipitBest: 0 });
+  assert.deepEqual(p.all(), { sound: false, muted: false, motion: 'auto', lastWorld: 'entrance', shipitBest: 0 });
 });
 
 test('prefs survives a throwing storage', () => {

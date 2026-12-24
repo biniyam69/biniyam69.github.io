@@ -54,18 +54,34 @@ all of it is json in `content/`. the rules live in `js/core/content.js` (the val
 ### a track (content/music.json)
 
 required: `id`, `title`, `artist`, `category`, `searchUrl`, `annotation`, `story`.
-optional: `featuring`, `year`, `language`, `country`, `youtubeId`.
+optional: `featuring`, `year`, `language`, `country`, `youtubeId`, `theme`, `beat`.
 
 - `category` is one of: Classical, Electronic, Synth-pop, Ethiopian music, Soundtracks, Ambient, Experimental, Personal discoveries.
 - `searchUrl` is an http(s) link, usually a youtube search for the song. it's the fallback.
 - `annotation` and `story` are strings, or `null` if you've got nothing to say yet. they can't be left out.
 - `year` is a whole number like `1988`.
+- `theme: true` makes the track the site's theme (see below). at most one track can have it.
+- `beat: { "bpm": 107.3, "offset": 0 }` gives the track a tempo grid so the site can pulse in time. `bpm` is 40 to 220, `offset` is the time in seconds of a beat (0 or more). nothing else goes in it.
 
 getting a `youtubeId`:
 
 1. find the video. the id is the 11 characters after `v=` in the url.
 2. check it exists with oEmbed: `https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=ID&format=json` (swap in the id). you should get json back, not an error.
 3. make sure the video allows embedding. oEmbed can still answer for videos that block embeds, so open the video's share > embed option or try it in the player. if it won't embed, leave `youtubeId` out and the track opens `searchUrl` in a new tab instead of playing in the site.
+
+### the theme track and the beat
+
+the `theme: true` track (right now Angel by Massive Attack) starts on a visitor's first tap, click or keypress anywhere, and loops for as long as they stay. if they play something else, that plays, and the theme comes back when it ends. if the tap itself started a track (a sleeve, the play button) that track wins. turning sound off with the sound button is remembered (`muted` in the `universe-prefs` localStorage key), so a visitor who muted never gets an auto-start again, even on a later visit. turning sound back on with nothing playing starts the theme.
+
+while a track with a `beat` plays (and the tab is visible and motion isn't reduced), `js/shell/pulse.js` sets two css variables on `:root`: `--beat` (1 on each beat, fading to about 0 before the next) and `--spb` (seconds per beat, like `0.5592s`). `window.__beat` mirrors `--beat` for canvas code. youtube audio can't be analysed from the page, so the timing comes from the player's clock plus `bpm` and `offset`.
+
+calibrating `offset` (do this whenever you change a beat track's video):
+
+1. open the site, start the track, open the devtools console.
+2. type `universe.tap()` and press enter on a beat. then press up and enter again on each beat after that, about 8 times. try to hit the same beat you'd nod your head to.
+3. after the 8th tap it prints a line like `"beat": { "bpm": 107.3, "offset": 0.231 }`. paste that `offset` into the track in `content/music.json`.
+
+a pause of more than 2 seconds between taps starts a fresh count. if the pulse slowly drifts away from the music over a few minutes, the `bpm` is a little off rather than the `offset`.
 
 ### a project (content/projects.json)
 

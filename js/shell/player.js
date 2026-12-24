@@ -41,6 +41,7 @@ export function createPlayer({ dock, prefs }) {
   let ready = null;
   let state = 'idle'; // idle | loading | playing | paused
   let failed = null; // embed refused: its next tap opens YouTube
+  let ended = null; // theme mode's ENDED handler
   const href = (t) => (t.youtubeId ? `https://www.youtube.com/watch?v=${t.youtubeId}` : t.searchUrl);
 
   const emit = () => {
@@ -111,7 +112,7 @@ export function createPlayer({ dock, prefs }) {
     const S = window.YT.PlayerState;
     if (e.data === S.PLAYING || e.data === S.BUFFERING) setState('playing');
     else if (e.data === S.PAUSED) setState('paused');
-    else if (e.data === S.ENDED) next();
+    else if (e.data === S.ENDED) (ended || next)();
   }
 
   function onYtError() {
@@ -178,6 +179,7 @@ export function createPlayer({ dock, prefs }) {
 
   function setSound(on) {
     prefs.set('sound', Boolean(on));
+    prefs.set('muted', !on);
     applySound();
     emit();
   }
@@ -231,6 +233,8 @@ export function createPlayer({ dock, prefs }) {
     toggle,
     next,
     current: () => cur,
+    time: () => (yt && yt.getCurrentTime && yt.getCurrentTime()) || 0,
+    onEnded: (fn) => { ended = fn; },
     state: () => state,
     setTracks,
     setSound,

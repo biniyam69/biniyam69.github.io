@@ -3,6 +3,7 @@
 export const PREFS_KEY = 'universe-prefs';
 export const DEFAULTS = Object.freeze({
   sound: false,
+  muted: false,
   motion: 'auto',
   lastWorld: 'entrance',
   shipitBest: 0,

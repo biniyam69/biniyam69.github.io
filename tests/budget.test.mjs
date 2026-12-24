@@ -32,6 +32,8 @@ test('budget: dynamic imports stay out of the cold-load set', () => {
   assert.ok(shell.includes('css/worlds/entrance.css'));
   assert.ok(!shell.includes('js/shell/search-ui.js'), 'search-ui is lazy');
   assert.ok(!shell.includes('js/confetti.js'), 'confetti is lazy');
+  assert.ok(!shell.includes('js/shell/theme.js'), 'theme controller is lazy');
+  assert.ok(!shell.includes('js/shell/pulse.js'), 'beat pulse is lazy');
 });
 
 /* ---------- import-regex fixtures: a tiny fake repo in a temp dir ---------- */

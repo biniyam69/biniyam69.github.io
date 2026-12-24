@@ -1,0 +1,54 @@
+// Angel theme: loaded by the shell on the visitor's first tap or key. It starts the theme track
+// (music.json `theme: true`) unless they muted or that tap already started something, loops it,
+// and brings it back whenever another track ends. It also wakes the beat pulse for beat tracks.
+
+// a tap's click can trail its pointerup (touch taps arrive as a separate event); wait for it,
+// or this long, so the tap's own handler (a sleeve, play, sound) always runs before we decide
+export const SETTLE_MS = 300;
+
+export const shouldAutoStart = ({ theme, muted, state, current }) =>
+  Boolean(theme) && !muted && state === 'idle' && !current;
+
+export const endedAction = ({ theme, muted }) => (theme && !muted ? 'theme' : 'next');
+
+function settled() {
+  return new Promise((resolve) => {
+    const done = () => {
+      removeEventListener('click', done, true);
+      clearTimeout(timer);
+      setTimeout(resolve, 0); // after every click handler, not just the capture-phase ones
+    };
+    const timer = setTimeout(done, SETTLE_MS);
+    addEventListener('click', done, true);
+  });
+}
+
+let pulse = null;
+function wakePulse(player) {
+  if (!pulse) {
+    pulse = import('./pulse.js').then((m) => m.attach(player));
+    pulse.catch((err) => { pulse = null; console.error('beat pulse failed to load', err); });
+  }
+}
+
+export async function start(player, prefs, getContent) {
+  const tapDone = settled();
+  const { music } = await getContent();
+  const theme = music.find((t) => t.theme && t.youtubeId) || null;
+  const view = () => ({ theme, muted: prefs.get('muted'), state: player.state(), current: player.current() });
+
+  let sound = player.sound();
+  const onChange = (d) => {
+    // sound switched on with nothing going: that is a request for music
+    if (d.sound && !sound && shouldAutoStart(view())) player.play(theme, true);
+    sound = d.sound;
+    if (d.playing && d.track && d.track.beat) wakePulse(player);
+  };
+  player.on('change', onChange);
+  onChange({ track: player.current(), playing: player.state() === 'playing', sound });
+
+  if (!theme) return;
+  player.onEnded(() => (endedAction(view()) === 'theme' ? player.play(theme) : player.next()));
+  await tapDone;
+  if (shouldAutoStart(view())) player.play(theme, true);
+}
