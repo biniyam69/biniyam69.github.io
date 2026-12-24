@@ -18,12 +18,11 @@
   /* set per world by js/app.js */
   --world-bg:#07070a;
   --world-accent:#D4FF3A;
-  /* tone-aware text + chrome (flips for light worlds) */
   --ink:#F2F2F2;
   --ink-2:#9A9AA8;
   --chrome:rgba(20, 20, 27, .72);
   --chrome-line:#2c2c37;
-  /* beat pulse (js/shell/pulse.js): 0..1, peaks on each beat; seconds per beat */
+  /* pulse.js: beat 0..1, seconds per beat */
   --beat:0;
   --spb:.5592s;
 }
@@ -68,7 +67,7 @@ h1:focus { outline:none;}
 
 /* world mount */
 #world { min-height:100vh;min-height:100svh;padding:var(--bar-h) 0 calc(var(--ds, 0px) + var(--dl, 0px));}
-/* the playing dock is ~284px tall: let each world's end scroll clear of it */
+/* the playing dock is ~284px tall: worlds scroll clear of it */
 body:has(.player[data-state="playing"], .player[data-state="loading"]) { --ds:204px;}
 body:has(.player-list:not([hidden])) { --dl:40vh;}
 .boot { font-family:var(--mono);color:var(--ink-2);text-align:center;padding:30vh 20px 0;}
@@ -204,7 +203,7 @@ dialog.search .overlay-inner { padding-top:min(12vh, 90px);}
 
 /* player dock */
 .player {
-  position:fixed;z-index:60;right:12px;bottom:12px;width:min(360px, calc(100vw - 24px));
+  position:fixed;z-index:95;right:12px;bottom:12px;width:min(360px, calc(100vw - 24px));
   border-radius:22px;overflow:hidden;color:#F2F2F2;
   background:rgba(20, 20, 27, .94);border:1px solid #2c2c37;
   -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
