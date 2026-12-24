@@ -42,7 +42,8 @@ function closure(rootDir, entries) {
   return seen;
 }
 
-const size = (rootDir, rel) => readFileSync(join(rootDir, rel)).length;
+// LF-normalized (CRs dropped): GitHub Pages serves the committed LF bytes, so a CRLF checkout must not overcount
+const size = (rootDir, rel) => readFileSync(join(rootDir, rel)).filter((b) => b !== 13).length;
 const total = (rootDir, files) => files.reduce((n, f) => n + size(rootDir, f), 0);
 
 // which world owns a js/worlds/ path: js/worlds/lab.js and js/worlds/lab/x.js both belong to "lab"

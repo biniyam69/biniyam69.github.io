@@ -127,3 +127,15 @@ test('budget fixture: a lazy import of another world is not a cross-world violat
   const r = measure(dir, ['archive', 'lab']);
   assert.deepEqual(r.crossWorld, []);
 });
+
+test('budget fixture: CRLF files are measured as LF (what GitHub Pages serves)', (t) => {
+  const lf = { 'css/base.css': 'a{b:c}\nd{e:f}\ng{h:i}\n' };
+  const crlf = { 'css/base.css': lf['css/base.css'].replace(/\n/g, '\r\n') };
+  const dirLf = makeRepo(lf);
+  const dirCrlf = makeRepo(crlf);
+  t.after(() => { rmSync(dirLf, { recursive: true, force: true }); rmSync(dirCrlf, { recursive: true, force: true }); });
+  const a = measure(dirLf, ['archive', 'lab']).groups[0].bytes;
+  const b = measure(dirCrlf, ['archive', 'lab']).groups[0].bytes;
+  assert.equal(b, a);
+  assert.equal(b, bytesOf(['css/base.css', 'css/worlds/entrance.css', 'index.html', 'js/app.js', 'js/core/multi.js', 'js/core/reexport.js', 'js/core/side.js', 'js/core/star.js', 'js/worlds/entrance.js', 'js/worlds/entrance/p.js'], lf));
+});
