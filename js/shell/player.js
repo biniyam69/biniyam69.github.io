@@ -109,6 +109,7 @@ export function createPlayer({ dock, prefs }) {
   }
 
   function onYtState(e) {
+    if (!cur?.youtubeId) return; // late event from a video we left
     const S = window.YT.PlayerState;
     if (e.data === S.PLAYING || e.data === S.BUFFERING) setState('playing');
     else if (e.data === S.PAUSED) setState('paused');
@@ -116,6 +117,7 @@ export function createPlayer({ dock, prefs }) {
   }
 
   function onYtError() {
+    if (!cur?.youtubeId) return;
     setNote("youtube won't play this one in the embed. use the arrow to open it there.");
     failed = cur;
     setState('idle');
@@ -136,7 +138,7 @@ export function createPlayer({ dock, prefs }) {
     if (!track.youtubeId) {
       // nothing we can embed: send them to a YouTube search (called inside the tap)
       window.open(track.searchUrl, '_blank', 'noopener');
-      if (yt && state === 'playing') yt.pauseVideo();
+      if (state === 'playing' || state === 'loading') yt?.pauseVideo?.();
       setState('idle');
       return;
     }

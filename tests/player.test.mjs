@@ -47,7 +47,7 @@ beforeEach(() => {
         mute() { this.calls.push(['mute']); }
         unMute() { this.calls.push(['unMute']); }
         destroy() { this.calls.push(['destroy']); }
-        pauseVideo() {}
+        pauseVideo() { this.calls.push(['pause']); }
         playVideo() {}
       },
     },
@@ -195,4 +195,63 @@ test('sound off persists muted; sound on (button or a tap on play) clears it', a
   player.play('a', true);
   await settle();
   assert.equal(prefs.get('muted'), false);
+});
+
+/* ---------- a search-only pick while the video is still loading ---------- */
+
+async function loadingA() {
+  const s = setup(true);
+  s.player.setTracks([...TRACKS, { id: 's', title: 'S', searchUrl: 'https://x.test/s' }]);
+  s.player.play('a', true);
+  await settle();
+  made[0].cfg.events.onReady();
+  await settle();
+  made[0].calls.length = 0;
+  assert.equal(s.player.state(), 'loading');
+  return s;
+}
+
+test('picking a search-only track while a video is loading pauses that video', async () => {
+  const { player } = await loadingA();
+  player.play('s', true);
+  assert.deepEqual(made[0].calls, [['pause']]);
+  assert.equal(player.state(), 'idle');
+  assert.equal(player.current().id, 's');
+  assert.equal(opened.length, 1);
+});
+
+test('a late PLAYING, PAUSED or ENDED from the old video cannot relabel a search-only pick', async () => {
+  const { player, nodes } = await loadingA();
+  player.play('s', true);
+  for (const data of [1, 3, 2, 0]) {
+    made[0].cfg.events.onStateChange({ data });
+    await settle();
+    assert.equal(player.state(), 'idle', `state after ${data}`);
+    assert.equal(player.current().id, 's');
+  }
+  assert.equal(nodes['.player-title'].textContent, 'S');
+  assert.equal(opened.length, 1, 'ENDED did not advance to the next track');
+  made[0].cfg.events.onError({ data: 150 });
+  assert.equal(nodes['#player-note'].textContent, '', 'no embed-error note for a track we never embedded');
+});
+
+test('pausing for a search-only pick copes with a player that is not ready yet', async () => {
+  const { player } = setup(true);
+  player.setTracks([...TRACKS, { id: 's', title: 'S', searchUrl: 'https://x.test/s' }]);
+  player.play('a', true);
+  await settle();
+  made[0].pauseVideo = undefined; // the real iframe API has no methods before onReady
+  player.play('s', true);
+  assert.equal(player.state(), 'idle');
+  made[0].cfg.events.onReady();
+  await settle();
+  assert.ok(!made[0].calls.some((c) => c[0] === 'load'), 'the superseded track never loads');
+});
+
+test('a track that is still current keeps its state events', async () => {
+  const { player } = await loadingA();
+  made[0].cfg.events.onStateChange({ data: 1 });
+  assert.equal(player.state(), 'playing');
+  made[0].cfg.events.onStateChange({ data: 2 });
+  assert.equal(player.state(), 'paused');
 });
