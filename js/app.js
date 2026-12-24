@@ -1,4 +1,4 @@
-// The persistent shell: routing, world mounting, transitions, and the global keys.
+// The shell: routing, world mounting, transitions, global keys.
 import { loadContent } from './core/content.js';
 import { WORLDS, parseHash, toHash } from './core/router.js';
 import { createPrefs } from './core/prefs.js';
