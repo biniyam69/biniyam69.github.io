@@ -5,10 +5,15 @@
 
 const DECAY = 6; // exp(-6) ~ 0.0025 by the next beat
 const EPS = 1e-9; // float slop: offset + k * 60 / bpm must land exactly on a beat
-const MAX_EXTRAPOLATE = 1; // s: never run ahead of a stalled clock for longer than this
+const MAX_EXTRAPOLATE = 0.35; // s: never run ahead of a stalled clock for longer than this
 const RESYNC = 0.1; // s: a report this far behind our estimate is a seek or a stall, not coarseness
 const TAP_GAP = 2; // s of player time between taps that starts a fresh calibration
 const TAP_COUNT = 8;
+
+// the dock disc is shell CSS, but its beat rule lives here so it stays out of the cold load
+export const DISC_CSS = '.player[data-state=playing] .disc{scale:calc(1 + var(--beat,0)*.06);'
+  + 'box-shadow:0 0 calc(var(--beat,0)*10px) rgba(212,255,58,calc(var(--beat,0)*.55))}'
+  + 'html[data-motion=reduced] .disc{scale:none;box-shadow:none}';
 
 export function beatEnvelope(t, bpm, offset = 0) {
   if (!(bpm > 0) || !(t >= offset)) return 0;
@@ -60,6 +65,7 @@ let api = null;
 export function attach(player) {
   if (api) return api;
   const root = document.documentElement;
+  document.head.append(Object.assign(document.createElement('style'), { textContent: DISC_CSS }));
   let raf = 0;
   let ticks = 0;
   let shown = '';

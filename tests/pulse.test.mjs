@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { beatEnvelope, tapOffset, createClock } from '../js/shell/pulse.js';
+import { beatEnvelope, tapOffset, createClock, DISC_CSS } from '../js/shell/pulse.js';
 
 const BPM = 107.3;
 const SPB = 60 / BPM;
@@ -103,7 +103,8 @@ test('createClock follows seeks both ways and holds a stalled clock', () => {
   assert.equal(c(1116), 2);
   raw = 40; // seek forward
   assert.equal(c(1132), 40);
-  assert.ok(Math.abs(c(4000) - 41) < 1e-9, 'a stalled clock is held 1 s past its last report');
+  assert.ok(Math.abs(c(4000) - 40.35) < 1e-9, 'a stalled clock is held 0.35 s past its last report');
+  assert.equal(c(9000), c(4000), 'and stays held, however long the stall');
 });
 
 test('createClock.reset re-anchors on the next report', () => {
@@ -113,4 +114,12 @@ test('createClock.reset re-anchors on the next report', () => {
   c.reset();
   raw = 3; // same value after a pause: must not extrapolate from the old anchor
   assert.equal(c(9000), 3);
+});
+
+test('the dock disc rule follows --beat (default 0), stays small, goes static under reduced motion, and is lime', () => {
+  assert.match(DISC_CSS, /var\(--beat,0\)/);
+  const scale = /scale:calc\(1 \+ var\(--beat,0\)\*([\d.]+)\)/.exec(DISC_CSS);
+  assert.ok(scale && 1 + Number(scale[1]) <= 1.06 + 1e-9, 'scale stays at or under 1.06');
+  assert.match(DISC_CSS, /html\[data-motion=reduced\] \.disc\{scale:none;box-shadow:none\}/);
+  assert.match(DISC_CSS, /212,255,58/);
 });

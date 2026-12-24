@@ -92,6 +92,8 @@ function createFx(stage, small) {
     }
 
     g.clearRect(0, 0, W, H);
+    const b = 1 + (small() ? 0.04 : 0.08) * (window.__beat || 0);
+    g.setTransform(b, 0, 0, b, W * (1 - b) / 2, H * (1 - b) / 2);
     for (const p of parts) {
       if (t < p.t0) continue;
       stepParticle(p, pt, dt);
@@ -104,6 +106,7 @@ function createFx(stage, small) {
       for (const p of parts) if (p.k === k) g.fillRect(p.x, p.y, p.s, p.s);
     });
 
+    g.setTransform(1, 0, 0, 1, 0, 0);
     if (pt && !ghost) {
       const h = g.createRadialGradient(pt.x, pt.y, 0, pt.x, pt.y, pt.r * 1.4);
       h.addColorStop(0, 'rgba(61,123,255,.28)');

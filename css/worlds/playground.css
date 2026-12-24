@@ -90,6 +90,8 @@ html[data-world="playground"] #world {
 .pg-row { display: flex; gap: 12px; margin-top: 16px; }
 html[data-motion="reduced"] .pg-shake { display: none; }
 
+.pg-st, .pg-marq { transform: translateY(calc(var(--beat, 0) * -3px)); }
+html[data-motion=reduced] :is(.pg-st, .pg-marq) { transform: none; }
 @keyframes pg-bob { 50% { translate: 0 -8px; } }
 @keyframes pg-spin { to { rotate: 360deg; } }
 @keyframes pg-marq { to { transform: translateX(-100%); } }

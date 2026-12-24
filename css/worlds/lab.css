@@ -20,6 +20,10 @@
     linear-gradient(90deg, rgba(61, 123, 255, .07) 1px, transparent 1px) 0 0 / 24px 24px;
 }
 
+/* the grid glow follows the beat (--beat is 0 unless a beat track plays) */
+.lab::before { opacity: calc(.78 + .22 * var(--beat, 0)); }
+html[data-motion=reduced] .lab::before { opacity: 1; }
+
 /* ---------- title block ---------- */
 .lab-head { position: relative; padding-bottom: clamp(26px, 5vw, 48px); }
 .lab-kicker { margin: 0 0 14px; font: 700 12px/1.4 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--lime); }

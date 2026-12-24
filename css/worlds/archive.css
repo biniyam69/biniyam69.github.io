@@ -96,7 +96,7 @@
   box-shadow: 0 0 0 1px #000, 0 6px 14px -4px #000;
 }
 .is-out .record { transform: translateY(-26%); }
-.is-spin .a-disc { animation: a-spin 2.2s linear infinite; }
+.is-spin .a-disc { animation: a-spin 2.2s linear infinite; animation-duration: calc(var(--spb, .55s) * 4); } /* one turn per bar */
 
 .sleeve {
   position: relative; z-index: 1; display: block; width: 100%; height: 100%; padding: 0; overflow: hidden; cursor: pointer;
