@@ -237,11 +237,9 @@ test('music: eleven tracks, searchUrl always set, annotation/story null', () => 
   assert.equal(nin.featuring, 'Magi Harun');
 });
 
-test('music: at most one track is the theme, and it is Angel with a 107.3 bpm beat', () => {
-  const themed = real.music.filter((t) => t.theme === true);
-  assert.equal(themed.length, 1);
-  const angel = themed[0];
-  assert.equal(angel.id, 'angel');
+test('music: no track is the theme, so nothing plays until a visitor picks it; Angel keeps its beat', () => {
+  assert.equal(real.music.filter((t) => 'theme' in t).length, 0);
+  const angel = real.music.find((t) => t.id === 'angel');
   assert.equal(angel.title, 'Angel');
   assert.equal(angel.artist, 'Massive Attack');
   assert.equal(angel.category, 'Electronic');

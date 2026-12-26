@@ -71,7 +71,7 @@ getting a `youtubeId`:
 
 ### the theme track and the beat
 
-the `theme: true` track (right now Angel by Massive Attack) starts on a visitor's first tap, click or keypress anywhere, and loops for as long as they stay. if they play something else, that plays, and the theme comes back when it ends. if the tap itself started a track (a sleeve, the play button) that track wins. turning sound off with the sound button is remembered (`muted` in the `universe-prefs` localStorage key), so a visitor who muted never gets an auto-start again, even on a later visit. turning sound back on with nothing playing starts the theme.
+right now no track has `theme: true`, so the site is silent until a visitor presses play on a track. if you give one track `theme: true`, it starts on a visitor's first tap, click or keypress anywhere, and loops for as long as they stay. if they play something else, that plays, and the theme comes back when it ends. if the tap itself started a track (a sleeve, the play button) that track wins. turning sound off with the sound button is remembered (`muted` in the `universe-prefs` localStorage key), so a visitor who muted never gets an auto-start again, even on a later visit. turning sound back on with nothing playing starts the theme.
 
 while a track with a `beat` plays (and the tab is visible and motion isn't reduced), `js/shell/pulse.js` sets two css variables on `:root`: `--beat` (1 on each beat, fading to about 0 before the next) and `--spb` (seconds per beat, like `0.5592s`). `window.__beat` mirrors `--beat` for canvas code. youtube audio can't be analysed from the page, so the timing comes from the player's clock plus `bpm` and `offset`.
 
