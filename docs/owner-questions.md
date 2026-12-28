@@ -44,4 +44,6 @@ Every placeholder in the site points back to one of these. Answer what you want 
 - [ ] Preferred tags/topics for the first few?
 
 ## Library (books and films)
-- [ ] Books and films are empty (`books.json`, `films.json`). What should go on the shelves, and do you want a status (want / reading / read, want / watched) for each?
+- [x] Books: your 18 are on the shelf (title and author, in your order).
+- [ ] Books: want a status on any of them (want / reading / read), or a one-line note? Nothing is set, so none is shown.
+- [ ] Films are still empty (`films.json`). What should go on that shelf, and do you want a status (want / watched)?

@@ -219,8 +219,32 @@ test('no private-repo (or repo-less) project has a link', () => {
   }
 });
 
-test('books, films and essays start empty', () => {
-  assert.deepEqual(real.books, []);
+test('books: the owner\'s eighteen, in his order, title and author only (no invented status, year or note)', () => {
+  assert.deepEqual(real.books.map((b) => [b.title, b.author]), [
+    ['The Brothers Karamazov', 'Fyodor Dostoevsky'],
+    ['Crime and Punishment', 'Fyodor Dostoevsky'],
+    ['Notes from Underground', 'Fyodor Dostoevsky'],
+    ['The Stranger', 'Albert Camus'],
+    ['Thus Spoke Zarathustra', 'Friedrich Nietzsche'],
+    ['The Bacchae', 'Euripides'],
+    ['Nineteen Eighty-Four (1984)', 'George Orwell'],
+    ['Keep the Aspidistra Flying', 'George Orwell'],
+    ['The Trial', 'Franz Kafka'],
+    ['Meditations', 'Marcus Aurelius'],
+    ['The Picture of Dorian Gray', 'Oscar Wilde'],
+    ['The Count of Monte Cristo', 'Alexandre Dumas'],
+    ['Thinking, Fast and Slow', 'Daniel Kahneman'],
+    ['Influence', 'Robert Cialdini'],
+    ['Behave', 'Robert Sapolsky'],
+    ['The Psychology of Money', 'Morgan Housel'],
+    ['The Design of Everyday Things', 'Don Norman'],
+    ['The Creative Act', 'Rick Rubin'],
+  ]);
+  for (const b of real.books) assert.deepEqual(Object.keys(b), ['id', 'title', 'author'], b.id);
+  assert.equal(new Set(real.books.map((b) => b.id)).size, real.books.length);
+});
+
+test('films and essays start empty', () => {
   assert.deepEqual(real.films, []);
   assert.deepEqual(real.essays, []);
 });

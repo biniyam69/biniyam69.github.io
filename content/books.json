@@ -1,1 +1,92 @@
-[]
+[
+  {
+    "id": "the-brothers-karamazov",
+    "title": "The Brothers Karamazov",
+    "author": "Fyodor Dostoevsky"
+  },
+  {
+    "id": "crime-and-punishment",
+    "title": "Crime and Punishment",
+    "author": "Fyodor Dostoevsky"
+  },
+  {
+    "id": "notes-from-underground",
+    "title": "Notes from Underground",
+    "author": "Fyodor Dostoevsky"
+  },
+  {
+    "id": "the-stranger",
+    "title": "The Stranger",
+    "author": "Albert Camus"
+  },
+  {
+    "id": "thus-spoke-zarathustra",
+    "title": "Thus Spoke Zarathustra",
+    "author": "Friedrich Nietzsche"
+  },
+  {
+    "id": "the-bacchae",
+    "title": "The Bacchae",
+    "author": "Euripides"
+  },
+  {
+    "id": "nineteen-eighty-four",
+    "title": "Nineteen Eighty-Four (1984)",
+    "author": "George Orwell"
+  },
+  {
+    "id": "keep-the-aspidistra-flying",
+    "title": "Keep the Aspidistra Flying",
+    "author": "George Orwell"
+  },
+  {
+    "id": "the-trial",
+    "title": "The Trial",
+    "author": "Franz Kafka"
+  },
+  {
+    "id": "meditations",
+    "title": "Meditations",
+    "author": "Marcus Aurelius"
+  },
+  {
+    "id": "the-picture-of-dorian-gray",
+    "title": "The Picture of Dorian Gray",
+    "author": "Oscar Wilde"
+  },
+  {
+    "id": "the-count-of-monte-cristo",
+    "title": "The Count of Monte Cristo",
+    "author": "Alexandre Dumas"
+  },
+  {
+    "id": "thinking-fast-and-slow",
+    "title": "Thinking, Fast and Slow",
+    "author": "Daniel Kahneman"
+  },
+  {
+    "id": "influence",
+    "title": "Influence",
+    "author": "Robert Cialdini"
+  },
+  {
+    "id": "behave",
+    "title": "Behave",
+    "author": "Robert Sapolsky"
+  },
+  {
+    "id": "the-psychology-of-money",
+    "title": "The Psychology of Money",
+    "author": "Morgan Housel"
+  },
+  {
+    "id": "the-design-of-everyday-things",
+    "title": "The Design of Everyday Things",
+    "author": "Don Norman"
+  },
+  {
+    "id": "the-creative-act",
+    "title": "The Creative Act",
+    "author": "Rick Rubin"
+  }
+]
