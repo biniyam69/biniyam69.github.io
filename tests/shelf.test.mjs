@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { SKILLS, COVERS, BOOK, packShelf } from '../js/worlds/entrance/shelf.js';
+import { LOGOS } from '../js/worlds/entrance/logos.js';
 
 test('shelf: the skills are the approved list, hard ones first', () => {
   assert.deepEqual(SKILLS.map((s) => [s.name, s.size]), [
@@ -16,11 +17,15 @@ test('shelf: every book has a logo path, a short spine label and a cover from th
   for (const s of SKILLS) {
     assert.match(s.id, /^[a-z0-9-]+$/);
     ids.add(s.id);
-    assert.match(s.path, /^[Mm][\d.\s,MLHVCSQTAZmlhvcsqtaz-]+$/, `${s.name} has svg path data`);
+    assert.match(LOGOS[s.id], /^[Mm][\d.\s,MLHVCSQTAZmlhvcsqtaz-]+$/, `${s.name} has svg path data`);
     assert.ok(s.label.length > 0 && s.label.length <= 12, `${s.name} spine label fits`);
     assert.ok(COVERS.includes(s.cover), `${s.name} cover ${s.cover} is a palette colour`);
   }
   assert.equal(ids.size, SKILLS.length);
+});
+
+test('shelf: there is a logo for every book and no stray logos', () => {
+  assert.deepEqual(Object.keys(LOGOS).sort(), SKILLS.map((s) => s.id).sort());
 });
 
 test('shelf: no pink cover, ever', () => {

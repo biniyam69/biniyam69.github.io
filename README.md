@@ -4,6 +4,8 @@ my corner of the internet. one page that you walk through, with a few "worlds" y
 
 it's a static site. no build step, no dependencies, no framework. plain html, css and es modules, served straight off github pages. worlds are lazy-loaded, so the first load stays small.
 
+the entrance hero is a little 3d room (three.js) you can turn and poke. the shelf holds the skills as books, and bigger books were harder to learn. the list lives in `js/worlds/entrance/shelf.js`, the logos in `logos.js`. three.js is vendored as one tree-shaken file, `vendor/three.min.js`, and loads only after the page is up. calm mode, Save-Data and browsers without WebGL get the still picture `img/room.webp` instead. to change which three.js parts are bundled, edit `scripts/three-entry.js` and run `npm i && npm run build:three`. that's the only build step, and only for that file.
+
 ## what's where
 
 ```
@@ -45,7 +47,7 @@ npm run budget
 
 `npm test` runs the node test suite. it also validates the real files in `content/`, so a typo in a json file shows up here instead of on the live site.
 
-`npm run budget` adds up the bytes. a cold load of `#/` (shell + entrance) has to stay under 80,000 B, and each world has to stay under 40,960 B. it also fails if one world statically imports another. lazy `import()` calls don't count toward the cold load.
+`npm run budget` adds up the bytes. a cold load of `#/` (shell + entrance) has to stay under 80,000 B, and each world has to stay under 40,960 B. it also fails if one world statically imports another. lazy `import()` calls don't count toward the cold load. the room and three.js are measured as their own lazy groups: the room's code under 40,960 B, three.js under 570,000 B.
 
 ## adding content
 
