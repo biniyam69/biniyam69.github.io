@@ -4,14 +4,14 @@ import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { measure } from '../scripts/budget.mjs';
+import { measure, THREE_LIMIT } from '../scripts/budget.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const report = measure(root);
 
 test('budget: the shell group and every world group are present', () => {
   const names = report.groups.map((g) => g.name);
-  assert.deepEqual(names, ['shell+entrance', 'archive', 'lab', 'playground', 'secret', 'soon']);
+  assert.deepEqual(names, ['shell+entrance', 'archive', 'lab', 'playground', 'secret', 'soon', 'room', 'three']);
 });
 
 test('budget: every group is under its limit', () => {
@@ -138,4 +138,20 @@ test('budget fixture: CRLF files are measured as LF (what GitHub Pages serves)',
   const b = measure(dirCrlf, ['archive', 'lab']).groups[0].bytes;
   assert.equal(b, a);
   assert.equal(b, bytesOf(['css/base.css', 'css/worlds/entrance.css', 'index.html', 'js/app.js', 'js/core/multi.js', 'js/core/reexport.js', 'js/core/side.js', 'js/core/star.js', 'js/worlds/entrance.js', 'js/worlds/entrance/p.js'], lf));
+});
+
+test('budget fixture: a lazy room splits into a room group and a three group', (t) => {
+  const extra = {
+    'js/worlds/entrance/room.js': "import * as T from '../../../vendor/three.min.js';\nimport { m } from './motion.js';\nexport const r = [T, m];\n",
+    'js/worlds/entrance/motion.js': 'export const m = 1;',
+    'vendor/three.min.js': 'export const Scene = 1;',
+  };
+  const dir = makeRepo(extra);
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const r = measure(dir, ['archive', 'lab']);
+  const by = Object.fromEntries(r.groups.map((g) => [g.name, g]));
+  assert.deepEqual(by.room.files, ['js/worlds/entrance/motion.js', 'js/worlds/entrance/room.js']);
+  assert.deepEqual(by.three.files, ['vendor/three.min.js']);
+  assert.equal(by.three.bytes, bytesOf(['vendor/three.min.js'], extra));
+  assert.ok(!r.groups[0].files.includes('js/worlds/entrance/room.js'));
 });

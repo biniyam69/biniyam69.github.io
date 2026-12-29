@@ -7,6 +7,10 @@ import { fileURLToPath } from 'node:url';
 export const SHELL_LIMIT = 80000;
 export const WORLD_LIMIT = 40960;
 export const WORLD_IDS = ['archive', 'lab', 'playground', 'secret', 'soon'];
+// three.js is vendored as one tree-shaken file; it only loads behind the entrance's lazy 3d room
+export const THREE_LIMIT = 570000;
+const ROOM = 'js/worlds/entrance/room.js';
+const VENDOR_THREE = 'vendor/three.min.js';
 
 // static `import ... from '...'`, bare `import '...'` and `export ... from '...'`; never `import(...)`
 const STATIC_IMPORT = /(?:^|[\n;])\s*(?:import|export)\s+(?:[^'"();]*?\s+from\s+)?['"]([^'"]+)['"]/g;
@@ -72,6 +76,15 @@ export function measure(rootDir, worldIds = WORLD_IDS) {
     const files = [...reach, ...(existsSync(join(rootDir, css)) ? [css] : [])]
       .filter((f) => !shellSet.has(f)).sort();
     groups.push({ name: id, files, bytes: total(rootDir, files), limit: WORLD_LIMIT });
+  }
+
+  // the entrance's 3d room: lazy, so not cold load. its own code is one group and three.js another
+  if (existsSync(join(rootDir, ROOM))) {
+    const files = [...closure(rootDir, [ROOM])].filter((f) => !shellSet.has(f) && !f.startsWith('vendor/')).sort();
+    groups.push({ name: 'room', files, bytes: total(rootDir, files), limit: WORLD_LIMIT });
+  }
+  if (existsSync(join(rootDir, VENDOR_THREE))) {
+    groups.push({ name: 'three', files: [VENDOR_THREE], bytes: total(rootDir, [VENDOR_THREE]), limit: THREE_LIMIT });
   }
 
   const ok = crossWorld.length === 0 && groups.every((g) => g.bytes <= g.limit);

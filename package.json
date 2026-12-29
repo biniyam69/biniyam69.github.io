@@ -4,6 +4,11 @@
   "type": "module",
   "scripts": {
     "test": "node --test \"tests/*.test.mjs\"",
-    "budget": "node scripts/budget.mjs"
+    "budget": "node scripts/budget.mjs",
+    "build:three": "esbuild scripts/three-entry.js --bundle --minify --format=esm --legal-comments=eof --outfile=vendor/three.min.js"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "three": "0.188.0"
   }
 }
