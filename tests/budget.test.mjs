@@ -34,6 +34,16 @@ test('budget: dynamic imports stay out of the cold-load set', () => {
   assert.ok(!shell.includes('js/confetti.js'), 'confetti is lazy');
   assert.ok(!shell.includes('js/shell/theme.js'), 'theme controller is lazy');
   assert.ok(!shell.includes('js/shell/pulse.js'), 'beat pulse is lazy');
+  assert.ok(!shell.includes('js/worlds/entrance/room.js'), 'the 3d room is lazy');
+  assert.ok(!shell.includes('vendor/three.min.js'), 'three.js is lazy');
+});
+
+test('budget: the room and three.js are measured as their own lazy groups', () => {
+  const by = Object.fromEntries(report.groups.map((g) => [g.name, g]));
+  assert.ok(by.room.files.includes('js/worlds/entrance/room.js'));
+  assert.ok(by.room.files.every((f) => !f.startsWith('vendor/')), 'three is counted in its own group');
+  assert.deepEqual(by.three.files, ['vendor/three.min.js']);
+  assert.equal(by.three.limit, THREE_LIMIT);
 });
 
 /* ---------- import-regex fixtures: a tiny fake repo in a temp dir ---------- */
