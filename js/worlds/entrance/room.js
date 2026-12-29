@@ -80,14 +80,28 @@ function drawTerm(g, w, h, lines, cursor) {
   }
 }
 
-/* createRoom(stage, { navigate, onFail }) → { destroy() } | null (null: no WebGL) */
-export function createRoom(stage, { navigate, onFail }) {
+/* createRoom(stage, { navigate, onFail }) → { destroy() } | null (null: no WebGL, or the build failed) */
+export function createRoom(stage, opts) {
   let renderer;
   try {
     renderer = new T.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'low-power' });
   } catch {
     return null;
   }
+  try {
+    return build(stage, opts, renderer);
+  } catch (err) {
+    // a half-built room must not keep its WebGL context: browsers only allow a handful
+    console.warn('the 3d room failed to build; keeping its picture', err);
+    renderer.dispose();
+    renderer.forceContextLoss();
+    renderer.domElement.remove();
+    stage.querySelector('.room-tip')?.remove();
+    return null;
+  }
+}
+
+function build(stage, { navigate, onFail }, renderer) {
   const canvas = renderer.domElement;
   canvas.setAttribute('aria-hidden', 'true');
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.5));
