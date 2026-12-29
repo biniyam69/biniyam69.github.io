@@ -3,7 +3,7 @@
 export {
   WebGLRenderer, Scene, OrthographicCamera, Group, Mesh,
   BoxGeometry, CylinderGeometry, PlaneGeometry, ConeGeometry, TorusGeometry,
-  MeshStandardMaterial, MeshBasicMaterial, LineBasicMaterial, EdgesGeometry, LineSegments,
+  MeshStandardMaterial, MeshBasicMaterial,
   CanvasTexture, HemisphereLight, DirectionalLight, PointLight,
   Raycaster, Vector2, SRGBColorSpace,
 } from 'three';
